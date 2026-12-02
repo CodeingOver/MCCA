@@ -1,114 +1,105 @@
 # MCCA
 
-基于全新架构的 交错战线 CrossCore 小助手。图像技术 + 模拟控制，解放双手！  
-由 [MaaFramework](https://github.com/MaaXYZ/MaaFramework) 强力驱动！
+Trợ lý tự động hóa cho tựa game **CrossCore / 交錯戰線 (交错战线)** dựa trên kiến trúc nhận diện hình ảnh & điều khiển mô phỏng, giúp làm nhiệm vụ hằng ngày hoàn toàn tự động!  
+Được phát triển trên nền tảng **[MaaFramework](https://github.com/MaaXYZ/MaaFramework)** (fork & mở rộng hỗ trợ **Đài Loan / Phồn thể** và **Android Shizuku** từ [MaaXYZ/MCCA](https://github.com/MaaXYZ/MCCA)).
 
-## 功能介绍
+## Tính năng hiện có
 
-目前已有的功能：
+1. **Khởi động game** (`启动游戏`)
+2. **Nhận gói quà miễn phí hằng ngày** (`每日免费礼包`)
+3. **Mua vật phẩm trong Cửa hàng giới hạn** (`限时贸易所购买`)
+4. **Thám hiểm hằng ngày** (`每日探索` — mặc định dùng thể lực hồi tự nhiên hoặc chọn số lần thủ công)
+5. **Diễn tập mô phỏng / Đấu trường** (`模拟军演` — lọc ngưỡng lực chiến đối thủ và đánh đến hết lượt)
+6. **Cơ sở hạ tầng / Căn cứ** (`基建` — thu tài nguyên, đổi ca nhân viên, trao đổi đơn hàng bạn bè)
+7. **Phó bản tuần** (`周本` — hỗ trợ ải 1 (45 Vi Tinh) và ải 5 (120 Vi Tinh), cần xếp sẵn 1 đội)
+8. **Nhận thưởng** (`领取奖励` — hộp thư + nhiệm vụ ngày + Battle Pass)
+9. **Thí luyện lịch chiến** (`历战试炼` — đang thử nghiệm, hỗ trợ đánh Boss giới hạn)
+10. **Đóng game** (`关闭游戏`)
 
-1. 启动游戏
-2. 每日免费礼包
-3. 每日探索(只使用自然回复的燃料)
-4. 模拟军演(只打第一个，次数耗尽为止)
-5. 基建(换班+好友换抽)
-6. 周本(支持第一关(45微晶)、第五关(120微晶)。需提前配好一队)
-7. 领取奖励(邮箱+每日+通行证)
-8. 关闭游戏
+## Server hỗ trợ
 
-## 使用说明
+| Server | Ngôn ngữ game | Package ID | Ghi chú |
+| --- | --- | --- | --- |
+| **Đài Loan (台服)** | Tiếng Trung Phồn thể (`zh_tw`) | `com.gamebeans.gp.jczx` | Tích hợp model OCR `ppocr_v3/zh_tw` & pipeline Phồn thể |
+| **Trung Quốc (官服)** | Tiếng Trung Giản thể (`zh_cn`) | `com.megagame.crosscore` | Model OCR `ppocr_v4/zh_cn` |
+| **Bilibili (B 服)** | Tiếng Trung Giản thể (`zh_cn`) | `com.megagame.crosscore.bilibili` | Dùng chung OCR `zh_cn` |
 
-下载地址：<https://github.com/MaaXYZ/MCCA/releases>
-1. MuMu模拟器需要关闭模拟器设置中的“后台挂机时保活运行”
-2. 运行过程MaaPiCli窗口出现红字是正常的
-3. 模拟器不能有中文路径
-4. 模拟器窗口大小要16:9，最好建议是使用720p分辨率
-5. 运行卡住请将debug文件夹中的maa.log发出来，并附带出错时的游戏截图
+## Hướng dẫn sử dụng
 
-### Windows
+### Android (Shizuku / Root — chạy trực tiếp trên điện thoại, không cần PC)
 
-- 对于绝大部分用户，请下载 `MCCA-win-x86_64-vXXX.zip`
-- 若确定自己的电脑是 arm 架构，请下载 `MCCA-win-aarch64-vXXX.zip`
-- 解压后运行 `MaaPiCli.exe` 即可
+Project hỗ trợ đóng gói thành APK gốc thông qua **[MaaFwApp](https://github.com/Aliothmoon/MaaFwApp)**, sử dụng **Shizuku** (không cần Root) hoặc **Root**:
 
+- **Yêu cầu hệ thống:** Android 9.0 (API 28) trở lên.
+- **Tải APK:** Vào tab **Actions** của repository → chọn workflow **Android APK (Shizuku)** mới nhất → tải file tại mục **Artifacts**:
+  - Điện thoại Android thật: **`MCCA-android-arm64-v8a`**
+  - Giả lập Android x86 trên PC: **`MCCA-android-x86_64`**
+- **Các bước cài đặt lần đầu:**
+  1. Cài và khởi động **Shizuku** (Android 11+ có thể bật trực tiếp trên máy bằng *Gỡ lỗi không dây / Wireless Debugging*, không cần máy tính).
+  2. Giải nén và cài file `.apk`, cấp quyền **Thông báo** và **Bỏ tối ưu pin (Battery whitelist)**.
+  3. Mở ứng dụng **MCCA**, chọn chế độ quyền **Shizuku** (hoặc **Root**) và cấp quyền.
+  4. Chọn server (**台服 (繁體中文)** / **官服** / **B 服**), tích các nhiệm vụ muốn chạy rồi bấm bắt đầu.
+- **Lưu ý cho điện thoại màn hình dài (19.5:9 / 20:9):** Toàn bộ tọa độ và ảnh mẫu của MCCA được thiết kế cho tỷ lệ **16:9 (`1280×720`)**. Nếu chạy chế độ hiển thị trực tiếp (Foreground) bị lệch vị trí bấm, hãy chuyển sang **chế độ chạy nền Virtual Display 720P (`1280×720`)** tích hợp sẵn trong ứng dụng.
 
-### macOS
+### Windows / macOS / Linux (chạy với giả lập PC qua ADB)
 
-- 若使用 Intel 处理器，请下载 `MCCA-macos-x86_64-vXXX.zip`
-- 若使用 M1, M2 等 arm 处理器，请下载 `MCCA-macos-aarch64-vXXX.zip`
-- 使用方式：
+Tải bản build Desktop tại tab **Actions** (workflow `install.yml`) hoặc [Releases](https://github.com/CodeingOver/MCCA/releases):
 
-  ```bash
-  chmod a+x MaaPiCli
-  ./MaaPiCli
-  ```
+- **Windows:** Tải `MCCA-win-x86_64`, giải nén và chạy GUI **MFAAvalonia** (cần cài đặt .NET runtime nếu máy chưa có).
+- **macOS:** Tải `MCCA-macos-aarch64` (Apple Silicon M1/M2/M3...) hoặc `MCCA-macos-x86_64` (Intel).
+- **Linux:** Tải `MCCA-linux-x86_64` hoặc `MCCA-linux-aarch64`.
 
-### Linux
+**Lưu ý khi dùng giả lập trên PC:**
+1. Đặt độ phân giải giả lập theo tỷ lệ **16:9**, khuyến nghị **`1280×720` (720p)**.
+2. Nếu dùng MuMu Player, hãy tắt tùy chọn *"Giữ hoạt động khi chạy nền"* trong cài đặt giả lập.
+3. Không đặt thư mục giả lập hoặc MCCA trong đường dẫn chứa ký tự đặc biệt.
+4. Khi báo lỗi / bị kẹt, vui lòng gửi kèm file log `debug/maa.log` và ảnh chụp màn hình game tại thời điểm lỗi.
 
-~~用 Linux 的大佬应该不需要我教~~
+## Tự build từ mã nguồn
 
-### Android (Shizuku / Root)
+*Chỉ dành cho lập trình viên muốn tự biên dịch hoặc chỉnh sửa pipeline; người dùng phổ thông chỉ cần tải sẵn bản build ở mục **Actions / Releases**.*
 
-本项目支持通过 [MaaFwApp](https://github.com/Aliothmoon/MaaFwApp) 打包为 Android 原生 APK，直接使用 **Shizuku**（免 Root）或 **Root** 运行，无需连接电脑：
+1. Clone đầy đủ repository cùng submodule `MaaCommonAssets`:
 
-- 支持系统：Android 9.0 (API 28) 及以上
-- 构建方式：前往本仓库 GitHub Actions 运行 **Android APK (Shizuku)** 工作流（或在推送至 `main` 后自动触发），从 Artifacts 下载对应架构的 APK：
-  - 真机：`MCCA-android-arm64-v8a`
-  - 电脑端 x86 模拟器：`MCCA-android-x86_64`
-- 首次使用：
-  1. 安装并启动 **Shizuku**（Android 11+ 可直接在手机端通过无线调试启动）
-  2. 安装 APK，授予通知与电池白名单权限，在应用内选择 Shizuku（或 Root）授权
-  3. 选择服务器（**台服 (繁體中文)** / **官服** / **B 服**），勾选任务即可开始
-- **全面屏提示**：资源按 16:9 (`1280×720`) 设计；若手机屏幕为 20:9 等比例导致前台模式点位偏移，推荐使用应用内的 **后台虚拟屏模式 (720P)**。
+   ```bash
+   git clone --recursive https://github.com/CodeingOver/MCCA.git
+   cd MCCA
+   ```
 
-### 服务器支持
+2. Tải gói [MaaFramework v5.16.1](https://github.com/MaaXYZ/MaaFramework/releases/tag/v5.16.1) đúng hệ điều hành và giải nén vào thư mục `deps/`.
 
-- **台服 (繁體中文)**：包名 `com.gamebeans.gp.jczx`（内置 `ppocr_v3/zh_tw` 繁体 OCR 模型与繁中流程覆盖）
-- **官服**：包名 `com.megagame.crosscore`
-- **B 服**：包名 `com.megagame.crosscore.bilibili`
+3. Đóng gói tài nguyên & model OCR (`zh_cn` và `zh_tw`):
 
-## 图形化界面
+   ```bash
+   python3 ./tools/install.py
+   ```
 
-- 如果需要使用图形化界面，请下载 `MCCA-win-x86_64-with-gui-vXXX.zip`，目前只支持Windows
-- 图形化界面需要.NET8运行库，请自行安装
-- 解压后运行`MFAWPF.exe`即可
-- 本GUI由社区大佬[SweetSmellFox](https://github.com/SweetSmellFox)编写，相关项目见[MFAWPF](https://github.com/SweetSmellFox/MFAWPF)
+   *(Hoặc dùng `python3 ./tools/install.py --resource-only` nếu chỉ đóng gói phần tài nguyên cho Android APK.)*
 
-## 其他说明
+4. Kiểm tra tính hợp lệ của pipeline:
 
-- 添加 `-d` 参数可跳过交互直接运行任务，如 `./MaaPiCli.exe -d`
-- 反馈问题请附上日志文件 `debug/maa.log`，谢谢！
+   ```bash
+   python3 -m pip install "maafw==5.16.1"
+   python3 ./tools/ci/check_resource.py ./assets/resource/base/ ./assets/resource/bilibili/
+   python3 ./tools/ci/check_resource.py ./assets/resource/base/ ./assets/resource/tw/
+   ```
 
+Kết quả build sẽ nằm trong thư mục `install/`.
 
-## How to build
+## Tài liệu phát triển
 
-**如果你要编译源码才看这节，否则直接 [下载](https://github.com/MaaXYZ/MCCA/releases) 即可**
+- [MaaFramework Quick Start](https://github.com/MaaXYZ/MaaFramework/blob/main/docs/zh_cn/1.1-%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B.md)
+- [MaaFwApp Android Integration](https://github.com/Aliothmoon/MaaFwApp/blob/main/INTEGRATION.md)
+- [MFAAvalonia GUI](https://github.com/MaaXYZ/MFAAvalonia)
 
-0. 完整克隆本项目及子项目
+## Cộng đồng (Upstream CN)
 
-    ```bash
-    git clone --recursive https://github.com/MaaXYZ/MCCA.git
-    ```
+- Nhóm QQ MCCA: `950540737`
+- Nhóm QQ phát triển MaaFramework: `595990173`
 
-1. 下载 MaaFramework 的 [Release 包](https://github.com/MaaXYZ/MaaFramework/releases)，解压到 `deps` 文件夹中
-2. 安装
+## Ghi công
 
-    ```python
-    python ./install.py
-    ```
-
-生成的二进制及相关资源文件在 `install` 目录下
-
-## 开发相关
-
-- [MaaFramework 快速开始](https://github.com/MaaXYZ/MaaFramework/blob/main/docs/zh_cn/1.1-%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B.md)
-
-## Join us
-
-- MCCA 交流群：950540737
-- MaaFramework 开发交流 QQ 群: 595990173
-
-## 鸣谢
-
-本项目由 **[MaaFramework](https://github.com/MaaXYZ/MaaFramework)** 强力驱动！
-
+- **[MaaFramework](https://github.com/MaaXYZ/MaaFramework)** — Nền tảng tự động hóa nhận diện hình ảnh
+- **[MaaXYZ/MCCA](https://github.com/MaaXYZ/MCCA)** — Dự án MCCA gốc
+- **[Aliothmoon/MaaFwApp](https://github.com/Aliothmoon/MaaFwApp)** — Vỏ ứng dụng Android hỗ trợ Shizuku / Root
+- **[MFAAvalonia](https://github.com/MaaXYZ/MFAAvalonia)** — Giao diện đồ họa đa nền tảng cho Desktop
