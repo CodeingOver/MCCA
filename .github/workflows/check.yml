@@ -19,18 +19,26 @@ on:
 
 jobs:
   resource:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          submodules: recursive
 
-      # pip install maafw
       - name: Install maafw
         run: |
-            python -m pip install --upgrade pip
-            python -m pip install --upgrade maafw --pre
+            python3 -m pip install --upgrade pip
+            python3 -m pip install "maafw==5.16.1"
 
-      - name: Check Resource
+      - name: Configure OCR Models
         run: |
-            python ./tools/ci/check_resource.py ./assets/resource/base/ ./assets/resource/bilibili/
+            python3 ./tools/configure.py
+
+      - name: Check Resource (CN & Bilibili)
+        run: |
+            python3 ./tools/ci/check_resource.py ./assets/resource/base/ ./assets/resource/bilibili/
+
+      - name: Check Resource (Taiwan)
+        run: |
+            python3 ./tools/ci/check_resource.py ./assets/resource/base/ ./assets/resource/tw/

@@ -1,0 +1,194 @@
+name: Android APK (Shizuku)
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+*"
+    paths:
+      - ".github/workflows/android.yml"
+      - "android/**"
+      - "assets/**"
+      - "tools/configure.py"
+      - "tools/install.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  MAAFW_TAG: v5.16.1
+  MAAFWAPP_REPO: Aliothmoon/MaaFwApp
+  MAAFWAPP_REF: 1736e50deef562dc7bc0addf7c232a64897b55ac
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-android:
+    name: Build Android APK (${{ matrix.abi }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        abi:
+          - arm64-v8a
+          - x86_64
+
+    steps:
+      - name: Checkout MCCA
+        uses: actions/checkout@v4
+        with:
+          path: mcca
+          submodules: recursive
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Prepare MCCA resource payload
+        id: payload
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            VERSION="${GITHUB_REF#refs/tags/}"
+          else
+            VERSION="v0.0.0-ci.${GITHUB_RUN_NUMBER}-$(git -C mcca rev-parse --short HEAD)"
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+          (cd mcca && python3 ./tools/install.py --resource-only "${VERSION}")
+
+          python3 -m pip install --no-input --quiet "maafw==${MAAFW_TAG#v}"
+          (cd mcca && python3 ./tools/ci/check_resource.py ./install/resource/base/ ./install/resource/bilibili/)
+          (cd mcca && python3 ./tools/ci/check_resource.py ./install/resource/base/ ./install/resource/tw/)
+
+          echo "assets_dir=$(realpath mcca/install)" >> "$GITHUB_OUTPUT"
+          echo "profile_path=$(realpath mcca/android/pi-profile.yaml)" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout MaaFwApp Android host
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.MAAFWAPP_REPO }}
+          ref: ${{ env.MAAFWAPP_REF }}
+          path: maafwapp
+
+      - name: Download MaaFramework Android native libraries
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd maafwapp
+          python3 scripts/setup_maa_framework.py --tag "${MAAFW_TAG}" --abi "${{ matrix.abi }}"
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK components
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager \
+            "platforms;android-37" \
+            "build-tools;36.0.0" \
+            "cmake;3.22.1"
+
+      - name: Prepare APK signing keystore
+        id: signing
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          SECRET_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          SECRET_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          SECRET_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          KEYSTORE_FILE="${RUNNER_TEMP}/mcca-release.jks"
+          if [[ -n "${ANDROID_KEYSTORE_BASE64}" ]]; then
+            printf '%s' "${ANDROID_KEYSTORE_BASE64}" | base64 --decode > "${KEYSTORE_FILE}"
+            echo "keystore_path=${KEYSTORE_FILE}" >> "$GITHUB_OUTPUT"
+            echo "keystore_password=${SECRET_KEYSTORE_PASSWORD}" >> "$GITHUB_OUTPUT"
+            echo "key_alias=${SECRET_KEY_ALIAS}" >> "$GITHUB_OUTPUT"
+            echo "key_password=${SECRET_KEY_PASSWORD}" >> "$GITHUB_OUTPUT"
+          else
+            # Generate a deterministic-format CI keystore so the built APK is signed
+            # and directly installable on Android without extra setup.
+            # Configure ANDROID_KEYSTORE_BASE64 / KEYSTORE_PASSWORD / KEY_ALIAS / KEY_PASSWORD
+            # in repository secrets for stable release signatures across updates.
+            keytool -genkeypair -v \
+              -keystore "${KEYSTORE_FILE}" \
+              -storetype PKCS12 \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -alias "mcca-ci" \
+              -storepass "mcca-ci-keystore" \
+              -keypass "mcca-ci-keystore" \
+              -dname "CN=MCCA CI, O=MCCA, C=TW"
+            echo "keystore_path=${KEYSTORE_FILE}" >> "$GITHUB_OUTPUT"
+            echo "keystore_password=mcca-ci-keystore" >> "$GITHUB_OUTPUT"
+            echo "key_alias=mcca-ci" >> "$GITHUB_OUTPUT"
+            echo "key_password=mcca-ci-keystore" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Android Release APK
+        shell: bash
+        working-directory: maafwapp
+        env:
+          PI_PROFILE: ${{ steps.payload.outputs.profile_path }}
+          MCCA_ANDROID_ASSETS: ${{ steps.payload.outputs.assets_dir }}
+          BUILD_VERSION_NAME: ${{ steps.payload.outputs.version }}
+          KEYSTORE_PATH: ${{ steps.signing.outputs.keystore_path }}
+          KEYSTORE_PASSWORD: ${{ steps.signing.outputs.keystore_password }}
+          KEY_ALIAS: ${{ steps.signing.outputs.key_alias }}
+          KEY_PASSWORD: ${{ steps.signing.outputs.key_password }}
+        run: |
+          set -euo pipefail
+          cat <<EOF > local.properties
+          sdk.dir=${ANDROID_HOME}
+          build.releaseAbi=${{ matrix.abi }}
+          EOF
+          chmod +x gradlew
+          ./gradlew :app:assembleRelease --no-daemon
+
+      - name: Collect and verify APK
+        id: collect
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK_SRC=$(find maafwapp/app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk' ! -name '*-unsigned.apk' | head -n 1)
+          if [[ -z "${APK_SRC}" ]]; then
+            echo "ERROR: Signed release APK not found!"
+            ls -la maafwapp/app/build/outputs/apk/release || true
+            exit 1
+          fi
+          OUT_DIR="${RUNNER_TEMP}/apk-out-${{ matrix.abi }}"
+          mkdir -p "${OUT_DIR}"
+          OUT_NAME="MCCA-android-${{ matrix.abi }}-${{ steps.payload.outputs.version }}.apk"
+          cp "${APK_SRC}" "${OUT_DIR}/${OUT_NAME}"
+          (cd "${OUT_DIR}" && sha256sum "${OUT_NAME}" > "${OUT_NAME}.sha256")
+          ls -lh "${OUT_DIR}"
+          echo "out_dir=${OUT_DIR}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MCCA-android-${{ matrix.abi }}
+          path: ${{ steps.collect.outputs.out_dir }}
+          if-no-files-found: error
+          retention-days: 30

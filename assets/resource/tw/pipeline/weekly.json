@@ -1,0 +1,102 @@
+{
+    "ActivityExploration": {
+        "expected": [
+            "活動探索"
+        ]
+    },
+    "ActivityExploration_1": {
+        "expected": [
+            "碎星虛影"
+        ]
+    },
+    "ActivityExploration_2": {
+        "expected": [
+            "戈里刻虛影"
+        ]
+    },
+    "ActivityExploration_3": {
+        "expected": [
+            "虛影阿瑞斯"
+        ]
+    },
+    "ActivityExploration_第五关": {
+        "expected": [
+            "虛影宙斯"
+        ]
+    },
+    "ActivityExploration_Start": {
+        "expected": [
+            "開始戰鬥"
+        ]
+    },
+    "ActivityExploration_第五关Start": {
+        "expected": [
+            "開始戰鬥"
+        ]
+    },
+    "ActivityExploration_Comfirm": {
+        "expected": [
+            "開啟"
+        ]
+    },
+    "ActivityExploration_Start_1": {
+        "expected": [
+            "開始行動"
+        ]
+    },
+    "ActivityExploration_第五关Start_1": {
+        "expected": [
+            "開始行動"
+        ]
+    },
+    "ActivityExploration_Step_1": {
+        "expected": [
+            "行動"
+        ]
+    },
+    "ActivityExploration_第五关Step_1": {
+        "expected": [
+            "行動"
+        ]
+    },
+    "ActivityExploration_Step_2": {
+        "expected": [
+            "行動"
+        ]
+    },
+    "ActivityExploration_第五关Step_2": {
+        "expected": [
+            "行動"
+        ]
+    },
+    "ActivityExploration_Step_3": {
+        "expected": [
+            "行動"
+        ]
+    },
+    "ActivityExploration_Step_4": {
+        "expected": [
+            "行動"
+        ]
+    },
+    "ActivityExploration_Step_5": {
+        "expected": [
+            "行動"
+        ]
+    },
+    "ActivityExploration_CombatEnd1": {
+        "expected": [
+            "等級"
+        ]
+    },
+    "ActivityExploration_CombatEnd2": {
+        "expected": [
+            "等級"
+        ]
+    },
+    "ActivityExploration_CombatEnd3": {
+        "expected": [
+            "等級"
+        ]
+    }
+}

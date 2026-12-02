@@ -1,0 +1,68 @@
+{
+    "DailyExplore_ReAc": {
+        "expected": [
+            "資源採集"
+        ]
+    },
+    "DailyExplore_ReAc_Skill": {
+        "expected": [
+            "技能磨礪"
+        ]
+    },
+    "DailyExplore_ReAc_Money": {
+        "expected": [
+            "星幣開採"
+        ]
+    },
+    "DailyExplore_ReAc_Experience": {
+        "expected": [
+            "技術解析"
+        ]
+    },
+    "DailyExplore_ReAc_Token": {
+        "expected": [
+            "荒墟拾遺"
+        ]
+    },
+    "DailyExplore_MopUp": {
+        "expected": [
+            "掃蕩"
+        ]
+    },
+    "DailyExplore_MopUpStart": {
+        "expected": [
+            "開始戰鬥"
+        ]
+    },
+    "DailyExplore_NoFuel": {
+        "expected": [
+            "燃料補給"
+        ]
+    },
+    "DailyExplore_MopUpAwards": {
+        "expected": [
+            "掃蕩獎勵"
+        ]
+    },
+    "DailyExplore_MopUpDoubleMarkup": {
+        "expected": [
+            "開啟"
+        ]
+    },
+    "DailyExplore_ChEm": {
+        "expected": [
+            "晶片嵌合",
+            "芯片嵌合"
+        ]
+    },
+    "DailyExplore_ChEm_1": {
+        "expected": [
+            "鼓軍嵌合"
+        ]
+    },
+    "DailyExplore_UpAc": {
+        "expected": [
+            "躍升行動"
+        ]
+    }
+}

@@ -15,7 +15,11 @@ from configure import configure_ocr_model
 
 working_dir = Path(__file__).parent.parent
 install_path = working_dir / Path("install")
-version = len(sys.argv) > 1 and sys.argv[1] or "v0.0.1"
+
+args = sys.argv[1:]
+resource_only = "--resource-only" in args
+positional_args = [a for a in args if a != "--resource-only"]
+version = positional_args[0] if positional_args else "v0.0.1"
 
 
 def install_deps():
@@ -42,11 +46,19 @@ def install_resource():
 
     configure_ocr_model()
 
+    install_path.mkdir(parents=True, exist_ok=True)
     shutil.copytree(
         working_dir / "assets" / "resource",
         install_path / "resource",
         dirs_exist_ok=True,
     )
+    locales_dir = working_dir / "assets" / "locales"
+    if locales_dir.is_dir():
+        shutil.copytree(
+            locales_dir,
+            install_path / "locales",
+            dirs_exist_ok=True,
+        )
     shutil.copy2(
         working_dir / "assets" / "interface.json",
         install_path,
@@ -62,6 +74,7 @@ def install_resource():
 
 
 def install_chores():
+    install_path.mkdir(parents=True, exist_ok=True)
     for file in ["README.md", "LICENSE"]:
         shutil.copy2(
             working_dir / file,
@@ -99,7 +112,8 @@ def install_agent():
 
 
 if __name__ == "__main__":
-    install_deps()
+    if not resource_only:
+        install_deps()
     install_resource()
     install_chores()
     # install_agent()

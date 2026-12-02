@@ -1,0 +1,26 @@
+{
+    "启动游戏": {
+        "action": "StartApp",
+        "package": "com.gamebeans.gp.jczx"
+    },
+    "下载资源": {
+        "expected": [
+            "下載"
+        ]
+    },
+    "开始游戏": {
+        "expected": [
+            "開始遊戲"
+        ]
+    },
+    "签到": {
+        "expected": [
+            "簽到"
+        ]
+    },
+    "首页标志1": {
+        "expected": [
+            "補給站"
+        ]
+    }
+}

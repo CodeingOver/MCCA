@@ -1,0 +1,12 @@
+{
+    "BattlePass_ReceiveMission": {
+        "expected": [
+            "任務"
+        ]
+    },
+    "BattlePass_MissionExist": {
+        "expected": [
+            "本期任務"
+        ]
+    }
+}

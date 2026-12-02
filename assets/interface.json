@@ -1,59 +1,81 @@
 {
+    "interface_version": 2,
     "name": "MCCA",
-    "url": "https://github.com/MaaXYZ/MCCA",
+    "label": "$app_name",
+    "github": "https://github.com/CodeingOver/MCCA",
     "mirrorchyan_rid": "MCCA",
     "mirrorchyan_multiplatform": true,
+    "version": "v0.0.1",
+    "license": "LICENSE",
+    "description": "$app_desc",
+    "languages": {
+        "zh_cn": "locales/zh_cn.json",
+        "zh_tw": "locales/zh_tw.json",
+        "en_us": "locales/en_us.json"
+    },
     "controller": [
         {
             "name": "ADB 默认方式",
+            "label": "$controller_adb",
             "type": "Adb"
         }
     ],
     "resource": [
         {
-            "name": "官服",
+            "name": "台服",
+            "label": "$resource_tw",
             "path": [
-                "{PROJECT_DIR}/resource/base"
+                "resource/base",
+                "resource/tw"
+            ]
+        },
+        {
+            "name": "官服",
+            "label": "$resource_cn",
+            "path": [
+                "resource/base"
             ]
         },
         {
             "name": "B 服",
+            "label": "$resource_bilibili",
             "path": [
-                "{PROJECT_DIR}/resource/base",
-                "{PROJECT_DIR}/resource/bilibili"
+                "resource/base",
+                "resource/bilibili"
             ]
         }
     ],
     "task": [
         {
             "name": "启动游戏",
+            "label": "$task_startup",
             "entry": "进入首页",
-            "check": true,
-            "doc": "无"
+            "default_check": true
         },
         {
             "name": "活动",
+            "label": "$task_event",
             "entry": "活动_入口",
-            "check": true,
-            "doc": "[color:red]活动功能暂时只有困难最后一关，且版本更新后未必能继续使用[/color]"
+            "default_check": true,
+            "description": "$desc_task_event"
         },
         {
             "name": "每日免费礼包",
+            "label": "$task_daily_gift",
             "entry": "Shopping",
-            "check": true,
-            "doc": "无"
+            "default_check": true
         },
         {
             "name": "限时贸易所购买",
+            "label": "$task_limited_shop",
             "entry": "Time-limited Shopping",
-            "check": true,
-            "doc": "无"
+            "default_check": true
         },
         {
             "name": "模拟军演",
+            "label": "$task_drill",
             "entry": "模拟军演",
-            "check": true,
-            "doc": "无",
+            "default_check": true,
             "option": [
                 "刷新战力阈值"
             ],
@@ -65,14 +87,16 @@
         },
         {
             "name": "基建",
+            "label": "$task_infra",
             "entry": "Infrastructures",
-            "doc": "可能会有bug",
+            "description": "$desc_task_infra",
             "option": [
                 "是否访问每个好友换抽"
             ]
         },
         {
             "name": "每日探索",
+            "label": "$task_daily_explore",
             "entry": "出击任务列表",
             "option": [
                 "关卡选择",
@@ -83,50 +107,55 @@
         },
         {
             "name": "周本",
+            "label": "$task_weekly",
             "entry": "WeekInstance",
+            "option": [
+                "周本关卡选择"
+            ],
             "pipeline_override": {
                 "首页_出击": {
                     "next": "ActivityExploration"
                 }
-            },
-            "option": [
-                "周本关卡选择"
-            ]
+            }
         },
         {
             "name": "领取奖励(邮箱+每日+通行证)",
+            "label": "$task_awards",
             "entry": "Awards",
-            "check": true,
-            "doc": "无"
+            "default_check": true
         },
         {
             "name": "关闭游戏",
+            "label": "$task_shutdown",
             "entry": "关闭游戏"
         },
         {
             "name": "历战试炼",
+            "label": "$task_trial",
             "entry": "历战试炼",
-            "check": true,
-            "doc": "测试中,暂时仅支持打限时boss，任务目标达到10为高进度，将不会继续任务；[color:red]开启该任务需自行配置有足够强度的队伍[/color]",
-            "pipeline_override": {
-                "活动选择": {
-                    "expected": "历战试炼",
-                    "next": "历战试炼-关卡选择"
-                }
-            },
+            "default_check": true,
+            "description": "$desc_task_trial",
             "option": [
                 "是否打挑战难度",
                 "挑战难度选择"
-            ]
+            ],
+            "pipeline_override": {
+                "活动选择": {
+                    "expected": "历战试炼|歷戰試煉",
+                    "next": "历战试炼-关卡选择"
+                }
+            }
         }
     ],
-    "recognizer": {},
-    "action": {},
     "option": {
         "作战关卡": {
+            "type": "select",
+            "label": "$opt_battle_stage",
+            "default_case": "技能书",
             "cases": [
                 {
                     "name": "技能书",
+                    "label": "$case_skill_book",
                     "pipeline_override": {
                         "首页_出击": {
                             "next": "DailyExplore_Entry"
@@ -138,12 +167,13 @@
                             "next": "DailyExplore_ReAc_Skill"
                         },
                         "DailyExplore_LevelSelect": {
-                            "expected": "第4层"
+                            "expected": "第4[层層]"
                         }
                     }
                 },
                 {
                     "name": "星币",
+                    "label": "$case_star_coin",
                     "pipeline_override": {
                         "首页_出击": {
                             "next": "DailyExplore_Entry"
@@ -155,12 +185,13 @@
                             "next": "DailyExplore_ReAc_Money"
                         },
                         "DailyExplore_LevelSelect": {
-                            "expected": "第6层"
+                            "expected": "第6[层層]"
                         }
                     }
                 },
                 {
                     "name": "经验书",
+                    "label": "$case_exp_book",
                     "pipeline_override": {
                         "首页_出击": {
                             "next": "DailyExplore_Entry"
@@ -172,12 +203,13 @@
                             "next": "DailyExplore_ReAc_Experience"
                         },
                         "DailyExplore_LevelSelect": {
-                            "expected": "第6层"
+                            "expected": "第6[层層]"
                         }
                     }
                 },
                 {
                     "name": "遗余之谱(异星灰域商店币)",
+                    "label": "$case_gray_coin",
                     "pipeline_override": {
                         "首页_出击": {
                             "next": "DailyExplore_Entry"
@@ -189,12 +221,13 @@
                             "next": "DailyExplore_ReAc_Token"
                         },
                         "DailyExplore_LevelSelect": {
-                            "expected": "第4层"
+                            "expected": "第4[层層]"
                         }
                     }
                 },
                 {
                     "name": "芯片_物攻振奋",
+                    "label": "$case_chip_1",
                     "pipeline_override": {
                         "首页_出击": {
                             "next": "DailyExplore_Entry"
@@ -206,12 +239,13 @@
                             "next": "DailyExplore_ChEm_1"
                         },
                         "DailyExplore_LevelSelect": {
-                            "expected": "第5层"
+                            "expected": "第5[层層]"
                         }
                     }
                 },
                 {
                     "name": "芯片_能量金刚",
+                    "label": "$case_chip_2",
                     "pipeline_override": {
                         "首页_出击": {
                             "next": "DailyExplore_Entry"
@@ -223,12 +257,13 @@
                             "next": "DailyExplore_ChEm_2"
                         },
                         "DailyExplore_LevelSelect": {
-                            "expected": "第5层"
+                            "expected": "第5[层層]"
                         }
                     }
                 },
                 {
                     "name": "芯片_切割集中",
+                    "label": "$case_chip_3",
                     "pipeline_override": {
                         "首页_出击": {
                             "next": "DailyExplore_Entry"
@@ -240,12 +275,13 @@
                             "next": "DailyExplore_ChEm_3"
                         },
                         "DailyExplore_LevelSelect": {
-                            "expected": "第5层"
+                            "expected": "第5[层層]"
                         }
                     }
                 },
                 {
                     "name": "模块_气象山脉",
+                    "label": "$case_mod_1",
                     "pipeline_override": {
                         "首页_出击": {
                             "next": "DailyExplore_Entry"
@@ -257,12 +293,13 @@
                             "next": "DailyExplore_UpAc_1"
                         },
                         "DailyExplore_LevelSelect": {
-                            "expected": "第2层"
+                            "expected": "第2[层層]"
                         }
                     }
                 },
                 {
                     "name": "模块_灭刃乐团",
+                    "label": "$case_mod_2",
                     "pipeline_override": {
                         "首页_出击": {
                             "next": "DailyExplore_Entry"
@@ -274,12 +311,13 @@
                             "next": "DailyExplore_UpAc_2"
                         },
                         "DailyExplore_LevelSelect": {
-                            "expected": "第2层"
+                            "expected": "第2[层層]"
                         }
                     }
                 },
                 {
                     "name": "模块_不朽虫洞",
+                    "label": "$case_mod_3",
                     "pipeline_override": {
                         "首页_出击": {
                             "next": "DailyExplore_Entry"
@@ -291,16 +329,20 @@
                             "next": "DailyExplore_UpAc_3"
                         },
                         "DailyExplore_LevelSelect": {
-                            "expected": "第2层"
+                            "expected": "第2[层層]"
                         }
                     }
                 }
             ]
         },
         "是否访问每个好友换抽": {
+            "type": "switch",
+            "label": "$opt_visit_friends",
+            "default_case": "Yes",
             "cases": [
                 {
                     "name": "Yes",
+                    "label": "$case_yes",
                     "pipeline_override": {
                         "Infr_DealNextFriends": {
                             "enabled": true
@@ -309,6 +351,7 @@
                 },
                 {
                     "name": "No",
+                    "label": "$case_no",
                     "pipeline_override": {
                         "Infr_DealNextFriends": {
                             "enabled": false
@@ -318,9 +361,13 @@
             ]
         },
         "是否打挑战难度": {
+            "type": "switch",
+            "label": "$opt_trial_challenge",
+            "default_case": "Yes",
             "cases": [
                 {
                     "name": "Yes",
+                    "label": "$case_yes",
                     "pipeline_override": {
                         "历战试炼-boss挑战难度": {
                             "enabled": true
@@ -329,6 +376,7 @@
                 },
                 {
                     "name": "No",
+                    "label": "$case_no",
                     "pipeline_override": {
                         "历战试炼-boss挑战难度": {
                             "enabled": false
@@ -338,6 +386,9 @@
             ]
         },
         "挑战难度选择": {
+            "type": "select",
+            "label": "$opt_trial_challenge_lv",
+            "default_case": "1",
             "cases": [
                 {
                     "name": "1",
@@ -382,9 +433,13 @@
             ]
         },
         "关卡选择": {
+            "type": "select",
+            "label": "$opt_explore_stage",
+            "default_case": "技能磨砺（1-4层）",
             "cases": [
                 {
                     "name": "技能磨砺（1-4层）",
+                    "label": "$case_stage_skill",
                     "pipeline_override": {
                         "出击-选择": {
                             "expected": "每日探索",
@@ -393,24 +448,25 @@
                             ]
                         },
                         "每日探索-选择": {
-                            "expected": "资源采集",
+                            "expected": "资源采集|資源採集",
                             "next": [
                                 "每日探索-选择2"
                             ]
                         },
                         "每日探索-选择2": {
-                            "expected": "技能磨砺",
+                            "expected": "技能磨砺|技能磨礪",
                             "next": [
                                 "每日探索-第n层"
                             ]
                         },
                         "每日探索-第n层": {
-                            "expected": "第4层"
+                            "expected": "第4[层層]"
                         }
                     }
                 },
                 {
                     "name": "星币开采（1-6层）",
+                    "label": "$case_stage_coin",
                     "pipeline_override": {
                         "出击-选择": {
                             "expected": "每日探索",
@@ -419,24 +475,25 @@
                             ]
                         },
                         "每日探索-选择": {
-                            "expected": "资源采集",
+                            "expected": "资源采集|資源採集",
                             "next": [
                                 "每日探索-选择2"
                             ]
                         },
                         "每日探索-选择2": {
-                            "expected": "星币开采",
+                            "expected": "星币开采|星幣開採",
                             "next": [
                                 "每日探索-第n层"
                             ]
                         },
                         "每日探索-第n层": {
-                            "expected": "第6层"
+                            "expected": "第6[层層]"
                         }
                     }
                 },
                 {
                     "name": "技术解析(1-6层）",
+                    "label": "$case_stage_exp",
                     "pipeline_override": {
                         "出击-选择": {
                             "expected": "每日探索",
@@ -445,24 +502,25 @@
                             ]
                         },
                         "每日探索-选择": {
-                            "expected": "资源采集",
+                            "expected": "资源采集|資源採集",
                             "next": [
                                 "每日探索-选择2"
                             ]
                         },
                         "每日探索-选择2": {
-                            "expected": "技术解析",
+                            "expected": "技术解析|技術解析",
                             "next": [
                                 "每日探索-第n层"
                             ]
                         },
                         "每日探索-第n层": {
-                            "expected": "第6层"
+                            "expected": "第6[层層]"
                         }
                     }
                 },
                 {
                     "name": "荒墟拾遗（1-4层）",
+                    "label": "$case_stage_token",
                     "pipeline_override": {
                         "出击-选择": {
                             "expected": "每日探索",
@@ -471,24 +529,25 @@
                             ]
                         },
                         "每日探索-选择": {
-                            "expected": "资源采集",
+                            "expected": "资源采集|資源採集",
                             "next": [
                                 "每日探索-选择2"
                             ]
                         },
                         "每日探索-选择2": {
-                            "expected": "荒墟拾遗",
+                            "expected": "荒墟拾遗|荒墟拾遺",
                             "next": [
                                 "每日探索-第n层"
                             ]
                         },
                         "每日探索-第n层": {
-                            "expected": "第4层"
+                            "expected": "第4[层層]"
                         }
                     }
                 },
                 {
                     "name": "自然跃升（1-2层）",
+                    "label": "$case_stage_up1",
                     "pipeline_override": {
                         "出击-选择": {
                             "expected": "每日探索",
@@ -497,24 +556,25 @@
                             ]
                         },
                         "每日探索-选择": {
-                            "expected": "跃升行动",
+                            "expected": "跃升行动|躍升行動",
                             "next": [
                                 "每日探索-选择2"
                             ]
                         },
                         "每日探索-选择2": {
-                            "expected": "自然跃升",
+                            "expected": "自然跃升|自然躍升",
                             "next": [
                                 "每日探索-第n层"
                             ]
                         },
                         "每日探索-第n层": {
-                            "expected": "第2层"
+                            "expected": "第2[层層]"
                         }
                     }
                 },
                 {
                     "name": "人造跃升（1-2层）",
+                    "label": "$case_stage_up2",
                     "pipeline_override": {
                         "出击-选择": {
                             "expected": "每日探索",
@@ -523,24 +583,25 @@
                             ]
                         },
                         "每日探索-选择": {
-                            "expected": "跃升行动",
+                            "expected": "跃升行动|躍升行動",
                             "next": [
                                 "每日探索-选择2"
                             ]
                         },
                         "每日探索-选择2": {
-                            "expected": "人造跃升",
+                            "expected": "人造跃升|人造躍升",
                             "next": [
                                 "每日探索-第n层"
                             ]
                         },
                         "每日探索-第n层": {
-                            "expected": "第2层"
+                            "expected": "第2[层層]"
                         }
                     }
                 },
                 {
                     "name": "生命跃升（1-2层）",
+                    "label": "$case_stage_up3",
                     "pipeline_override": {
                         "出击-选择": {
                             "expected": "每日探索",
@@ -549,84 +610,98 @@
                             ]
                         },
                         "每日探索-选择": {
-                            "expected": "跃升行动",
+                            "expected": "跃升行动|躍升行動",
                             "next": [
                                 "每日探索-选择2"
                             ]
                         },
                         "每日探索-选择2": {
-                            "expected": "生命跃升",
+                            "expected": "生命跃升|生命躍升",
                             "next": [
                                 "每日探索-第n层"
                             ]
                         },
                         "每日探索-第n层": {
-                            "expected": "第2层"
+                            "expected": "第2[层層]"
                         }
                     }
                 }
             ]
         },
         "第几层": {
+            "type": "select",
+            "label": "$opt_explore_floor",
+            "default_case": "不选择-默认打最高",
             "cases": [
                 {
                     "name": "不选择-默认打最高",
+                    "label": "$case_floor_auto",
                     "pipeline_override": {}
                 },
                 {
                     "name": "第1层",
+                    "label": "$case_floor_1",
                     "pipeline_override": {
                         "每日探索-第n层": {
-                            "expected": "第1层"
+                            "expected": "第1[层層]"
                         }
                     }
                 },
                 {
                     "name": "第2层",
+                    "label": "$case_floor_2",
                     "pipeline_override": {
                         "每日探索-第n层": {
-                            "expected": "第2层"
+                            "expected": "第2[层層]"
                         }
                     }
                 },
                 {
                     "name": "第3层",
+                    "label": "$case_floor_3",
                     "pipeline_override": {
                         "每日探索-第n层": {
-                            "expected": "第3层"
+                            "expected": "第3[层層]"
                         }
                     }
                 },
                 {
                     "name": "第4层",
+                    "label": "$case_floor_4",
                     "pipeline_override": {
                         "每日探索-第n层": {
-                            "expected": "第4层"
+                            "expected": "第4[层層]"
                         }
                     }
                 },
                 {
                     "name": "第5层",
+                    "label": "$case_floor_5",
                     "pipeline_override": {
                         "每日探索-第n层": {
-                            "expected": "第5层"
+                            "expected": "第5[层層]"
                         }
                     }
                 },
                 {
                     "name": "第6层",
+                    "label": "$case_floor_6",
                     "pipeline_override": {
                         "每日探索-第n层": {
-                            "expected": "第6层"
+                            "expected": "第6[层層]"
                         }
                     }
                 }
             ]
         },
         "手动次数": {
+            "type": "select",
+            "label": "$opt_manual_times",
+            "default_case": "1次",
             "cases": [
                 {
                     "name": "1次",
+                    "label": "$case_times_1",
                     "pipeline_override": {
                         "自选-次数1": {
                             "enabled": true,
@@ -639,6 +714,7 @@
                 },
                 {
                     "name": "2次",
+                    "label": "$case_times_2",
                     "pipeline_override": {
                         "自选-次数2": {
                             "enabled": true,
@@ -650,6 +726,7 @@
                 },
                 {
                     "name": "3次",
+                    "label": "$case_times_3",
                     "pipeline_override": {
                         "自选-次数2": {
                             "enabled": true,
@@ -667,6 +744,7 @@
                 },
                 {
                     "name": "4次",
+                    "label": "$case_times_4",
                     "pipeline_override": {
                         "自选-次数2": {
                             "enabled": true,
@@ -690,6 +768,7 @@
                 },
                 {
                     "name": "5次",
+                    "label": "$case_times_5",
                     "pipeline_override": {
                         "自选-次数2": {
                             "enabled": true,
@@ -719,6 +798,7 @@
                 },
                 {
                     "name": "6次",
+                    "label": "$case_times_6",
                     "pipeline_override": {
                         "自选-次数2": {
                             "enabled": true,
@@ -754,6 +834,7 @@
                 },
                 {
                     "name": "7次",
+                    "label": "$case_times_7",
                     "pipeline_override": {
                         "自选-次数2": {
                             "enabled": true,
@@ -795,6 +876,7 @@
                 },
                 {
                     "name": "8次",
+                    "label": "$case_times_8",
                     "pipeline_override": {
                         "自选-次数2": {
                             "enabled": true,
@@ -842,6 +924,7 @@
                 },
                 {
                     "name": "9次",
+                    "label": "$case_times_9",
                     "pipeline_override": {
                         "自选-次数2": {
                             "enabled": true,
@@ -895,6 +978,7 @@
                 },
                 {
                     "name": "10次",
+                    "label": "$case_times_10",
                     "pipeline_override": {
                         "自选-次数2": {
                             "enabled": true,
@@ -955,9 +1039,13 @@
             ]
         },
         "好友界面向左滑动": {
+            "type": "switch",
+            "label": "$opt_friend_swipe_left",
+            "default_case": "No",
             "cases": [
                 {
                     "name": "No",
+                    "label": "$case_no",
                     "pipeline_override": {
                         "收收菜-好友滑到最左1": {
                             "enabled": false
@@ -966,6 +1054,7 @@
                 },
                 {
                     "name": "Yes",
+                    "label": "$case_yes",
                     "pipeline_override": {
                         "收菜-好友滑到最左1": {
                             "enabled": true
@@ -975,13 +1064,18 @@
             ]
         },
         "战力刷新选择": {
+            "type": "select",
+            "label": "$opt_power_refresh_legacy",
+            "default_case": "不选择",
             "cases": [
                 {
                     "name": "不选择",
+                    "label": "$case_none",
                     "pipeline_override": {}
                 },
                 {
                     "name": "5000战力刷新",
+                    "label": "$case_pwr_5000",
                     "pipeline_override": {
                         "军演-战力判断刷新": {
                             "enabled": true,
@@ -991,6 +1085,7 @@
                 },
                 {
                     "name": "10000战力刷新",
+                    "label": "$case_pwr_10000",
                     "pipeline_override": {
                         "军演-战力判断刷新": {
                             "enabled": true,
@@ -1000,6 +1095,7 @@
                 },
                 {
                     "name": "20000战力刷新",
+                    "label": "$case_pwr_20000",
                     "pipeline_override": {
                         "军演-战力判断刷新": {
                             "enabled": true,
@@ -1009,6 +1105,7 @@
                 },
                 {
                     "name": "30000战力刷新",
+                    "label": "$case_pwr_30000",
                     "pipeline_override": {
                         "军演-战力判断刷新": {
                             "enabled": true,
@@ -1019,9 +1116,13 @@
             ]
         },
         "是否手动选择次数(开启燃料使用)": {
+            "type": "switch",
+            "label": "$opt_manual_count_switch",
+            "default_case": "No",
             "cases": [
                 {
                     "name": "No",
+                    "label": "$case_no",
                     "pipeline_override": {
                         "扫荡次数选择": {
                             "enabled": true
@@ -1036,6 +1137,7 @@
                 },
                 {
                     "name": "Yes",
+                    "label": "$case_yes",
                     "pipeline_override": {
                         "扫荡次数选择": {
                             "enabled": false
@@ -1051,9 +1153,13 @@
             ]
         },
         "驻员": {
+            "type": "switch",
+            "label": "$opt_dorm_staff",
+            "default_case": "Yes",
             "cases": [
                 {
                     "name": "Yes",
+                    "label": "$case_yes",
                     "pipeline_override": {
                         "收菜-驻员状况": {
                             "enabled": true
@@ -1062,6 +1168,7 @@
                 },
                 {
                     "name": "No",
+                    "label": "$case_no",
                     "pipeline_override": {
                         "收菜-驻员状况": {
                             "enabled": false
@@ -1071,9 +1178,13 @@
             ]
         },
         "矿场": {
+            "type": "switch",
+            "label": "$opt_mine",
+            "default_case": "Yes",
             "cases": [
                 {
                     "name": "Yes",
+                    "label": "$case_yes",
                     "pipeline_override": {
                         "收菜-矿场": {
                             "enabled": true
@@ -1082,6 +1193,7 @@
                 },
                 {
                     "name": "No",
+                    "label": "$case_no",
                     "pipeline_override": {
                         "收菜-矿场": {
                             "enabled": false
@@ -1091,9 +1203,13 @@
             ]
         },
         "交易所": {
+            "type": "switch",
+            "label": "$opt_exchange",
+            "default_case": "Yes",
             "cases": [
                 {
                     "name": "Yes",
+                    "label": "$case_yes",
                     "pipeline_override": {
                         "收菜-交易所": {
                             "enabled": true
@@ -1102,6 +1218,7 @@
                 },
                 {
                     "name": "No",
+                    "label": "$case_no",
                     "pipeline_override": {
                         "收菜-交易所": {
                             "enabled": false
@@ -1111,9 +1228,13 @@
             ]
         },
         "浏览好友订单": {
+            "type": "switch",
+            "label": "$opt_browse_friend_orders",
+            "default_case": "Yes",
             "cases": [
                 {
                     "name": "Yes",
+                    "label": "$case_yes",
                     "pipeline_override": {
                         "收菜-点击好友": {
                             "enabled": true
@@ -1122,6 +1243,7 @@
                 },
                 {
                     "name": "No",
+                    "label": "$case_no",
                     "pipeline_override": {
                         "收菜-点击好友": {
                             "enabled": false
@@ -1131,20 +1253,24 @@
             ]
         },
         "周本关卡选择": {
+            "type": "select",
+            "label": "$opt_weekly_stage",
+            "default_case": "第一关45微晶",
             "cases": [
                 {
                     "name": "第一关45微晶",
+                    "label": "$case_weekly_1",
                     "pipeline_override": {
                         "ActivityExploration_2": {
                             "next": [
                                 "ActivityExploration_3",
-                                "ActivityExploration_SwipeUp",
+                                "[JumpBack]ActivityExploration_SwipeUp",
                                 "ActivityExploration_2"
                             ]
                         },
                         "ActivityExploration_CombatEnd3": {
                             "next": [
-                                "子任务_获得物品",
+                                "[JumpBack]子任务_获得物品",
                                 "ActivityExploration_3",
                                 "ActivityExploration_CombatEnd3"
                             ]
@@ -1153,17 +1279,18 @@
                 },
                 {
                     "name": "第五关120微晶",
+                    "label": "$case_weekly_5",
                     "pipeline_override": {
                         "ActivityExploration_2": {
                             "next": [
                                 "ActivityExploration_第五关",
-                                "ActivityExploration_SwipeDown",
+                                "[JumpBack]ActivityExploration_SwipeDown",
                                 "ActivityExploration_2"
                             ]
                         },
                         "ActivityExploration_CombatEnd3": {
                             "next": [
-                                "子任务_获得物品",
+                                "[JumpBack]子任务_获得物品",
                                 "ActivityExploration_第五关",
                                 "ActivityExploration_CombatEnd3"
                             ]
@@ -1173,6 +1300,9 @@
             ]
         },
         "刷新战力阈值": {
+            "type": "select",
+            "label": "$opt_drill_power_threshold",
+            "default_case": "5000",
             "cases": [
                 {
                     "name": "5000",

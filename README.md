@@ -47,6 +47,26 @@
 
 ~~用 Linux 的大佬应该不需要我教~~
 
+### Android (Shizuku / Root)
+
+本项目支持通过 [MaaFwApp](https://github.com/Aliothmoon/MaaFwApp) 打包为 Android 原生 APK，直接使用 **Shizuku**（免 Root）或 **Root** 运行，无需连接电脑：
+
+- 支持系统：Android 9.0 (API 28) 及以上
+- 构建方式：前往本仓库 GitHub Actions 运行 **Android APK (Shizuku)** 工作流（或在推送至 `main` 后自动触发），从 Artifacts 下载对应架构的 APK：
+  - 真机：`MCCA-android-arm64-v8a`
+  - 电脑端 x86 模拟器：`MCCA-android-x86_64`
+- 首次使用：
+  1. 安装并启动 **Shizuku**（Android 11+ 可直接在手机端通过无线调试启动）
+  2. 安装 APK，授予通知与电池白名单权限，在应用内选择 Shizuku（或 Root）授权
+  3. 选择服务器（**台服 (繁體中文)** / **官服** / **B 服**），勾选任务即可开始
+- **全面屏提示**：资源按 16:9 (`1280×720`) 设计；若手机屏幕为 20:9 等比例导致前台模式点位偏移，推荐使用应用内的 **后台虚拟屏模式 (720P)**。
+
+### 服务器支持
+
+- **台服 (繁體中文)**：包名 `com.gamebeans.gp.jczx`（内置 `ppocr_v3/zh_tw` 繁体 OCR 模型与繁中流程覆盖）
+- **官服**：包名 `com.megagame.crosscore`
+- **B 服**：包名 `com.megagame.crosscore.bilibili`
+
 ## 图形化界面
 
 - 如果需要使用图形化界面，请下载 `MCCA-win-x86_64-with-gui-vXXX.zip`，目前只支持Windows

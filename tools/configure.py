@@ -11,6 +11,11 @@ def configure_ocr_model():
         assets_dir / "resource" / "base" / "model" / "ocr",
         dirs_exist_ok=True,
     )
+    shutil.copytree(
+        assets_dir / "MaaCommonAssets" / "OCR" / "ppocr_v3" / "zh_tw",
+        assets_dir / "resource" / "tw" / "model" / "ocr",
+        dirs_exist_ok=True,
+    )
 
 
 if __name__ == "__main__":
