@@ -3,8 +3,6 @@
     "name": "MCCA",
     "label": "$app_name",
     "github": "https://github.com/CodeingOver/MCCA",
-    "mirrorchyan_rid": "MCCA",
-    "mirrorchyan_multiplatform": true,
     "version": "v0.0.1",
     "license": "LICENSE",
     "description": "$app_desc",

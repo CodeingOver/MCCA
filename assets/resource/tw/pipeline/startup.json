@@ -1,4 +1,10 @@
 {
+    "进入首页": {
+        "timeout": 60000
+    },
+    "NERI": {
+        "timeout": 60000
+    },
     "启动游戏": {
         "action": "StartApp",
         "package": "com.gamebeans.gp.jczx"
@@ -6,12 +12,23 @@
     "下载资源": {
         "expected": [
             "下載"
-        ]
+        ],
+        "timeout": 60000
     },
     "开始游戏": {
         "expected": [
-            "開始遊戲"
-        ]
+            "開始遊戲",
+            "開始游戲",
+            "開始"
+        ],
+        "roi": [
+            540,
+            440,
+            200,
+            80
+        ],
+        "post_delay": 1000,
+        "timeout": 60000
     },
     "签到": {
         "expected": [

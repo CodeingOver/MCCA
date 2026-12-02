@@ -20,9 +20,9 @@ Trợ lý tự động hóa cho tựa game **CrossCore / 交錯戰線 (交错战
 
 | Server | Ngôn ngữ game | Package ID | Ghi chú |
 | --- | --- | --- | --- |
-| **Đài Loan (台服)** | Tiếng Trung Phồn thể (`zh_tw`) | `com.gamebeans.gp.jczx` | Tích hợp model OCR `ppocr_v3/zh_tw` & pipeline Phồn thể |
-| **Trung Quốc (官服)** | Tiếng Trung Giản thể (`zh_cn`) | `com.megagame.crosscore` | Model OCR `ppocr_v4/zh_cn` |
-| **Bilibili (B 服)** | Tiếng Trung Giản thể (`zh_cn`) | `com.megagame.crosscore.bilibili` | Dùng chung OCR `zh_cn` |
+| **Đài Loan (台服)** | Tiếng Trung Phồn thể (`zh_tw`) | `com.gamebeans.gp.jczx` | Dùng chung model OCR đa ngôn ngữ `PP-OCRv6 (small)` & pipeline Phồn thể |
+| **Trung Quốc (官服)** | Tiếng Trung Giản thể (`zh_cn`) | `com.megagame.crosscore` | Model OCR đa ngôn ngữ `PP-OCRv6 (small)` |
+| **Bilibili (B 服)** | Tiếng Trung Giản thể (`zh_cn`) | `com.megagame.crosscore.bilibili` | Dùng chung model OCR `PP-OCRv6 (small)` |
 
 ## Hướng dẫn sử dụng
 
@@ -69,7 +69,7 @@ Tải bản build Desktop tại tab **Actions** (workflow `install.yml`) hoặc 
 
 2. Tải gói [MaaFramework v5.16.1](https://github.com/MaaXYZ/MaaFramework/releases/tag/v5.16.1) đúng hệ điều hành và giải nén vào thư mục `deps/`.
 
-3. Đóng gói tài nguyên & model OCR (`zh_cn` và `zh_tw`):
+3. Đóng gói tài nguyên & model OCR (`PP-OCRv6` đa ngôn ngữ):
 
    ```bash
    python3 ./tools/install.py
