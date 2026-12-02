@@ -31,12 +31,13 @@ Trợ lý tự động hóa cho tựa game **CrossCore / 交錯戰線 (交错战
 Project hỗ trợ đóng gói thành APK gốc thông qua **[MaaFwApp](https://github.com/Aliothmoon/MaaFwApp)**, sử dụng **Shizuku** (không cần Root) hoặc **Root**:
 
 - **Yêu cầu hệ thống:** Android 9.0 (API 28) trở lên.
-- **Tải APK:** Vào tab **Actions** của repository → chọn workflow **Android APK (Shizuku)** mới nhất → tải file tại mục **Artifacts**:
-  - Điện thoại Android thật: **`MCCA-android-arm64-v8a`**
-  - Giả lập Android x86 trên PC: **`MCCA-android-x86_64`**
+- **Tải APK trực tiếp:** Vào mục **[Releases](https://github.com/CodeingOver/MCCA/releases)** để tải thẳng file `.apk` (không cần giải nén):
+  - Điện thoại Android thật: **`MCCA-android-arm64-v8a-*.apk`**
+  - Giả lập Android x86 trên PC: **`MCCA-android-x86_64-*.apk`**
+  - *(File `.sha256` chỉ dùng để đối chiếu kiểm tra toàn vẹn file, không cần cài trên điện thoại.)*
 - **Các bước cài đặt lần đầu:**
   1. Cài và khởi động **Shizuku** (Android 11+ có thể bật trực tiếp trên máy bằng *Gỡ lỗi không dây / Wireless Debugging*, không cần máy tính).
-  2. Giải nén và cài file `.apk`, cấp quyền **Thông báo** và **Bỏ tối ưu pin (Battery whitelist)**.
+  2. Tải và cài file `.apk`, cấp quyền **Thông báo** và **Bỏ tối ưu pin (Battery whitelist)**.
   3. Mở ứng dụng **MCCA**, chọn chế độ quyền **Shizuku** (hoặc **Root**) và cấp quyền.
   4. Chọn server (**台服 (繁體中文)** / **官服** / **B 服**), tích các nhiệm vụ muốn chạy rồi bấm bắt đầu.
 - **Lưu ý cho điện thoại màn hình dài (19.5:9 / 20:9):** Toàn bộ tọa độ và ảnh mẫu của MCCA được thiết kế cho tỷ lệ **16:9 (`1280×720`)**. Nếu chạy chế độ hiển thị trực tiếp (Foreground) bị lệch vị trí bấm, hãy chuyển sang **chế độ chạy nền Virtual Display 720P (`1280×720`)** tích hợp sẵn trong ứng dụng.
