@@ -1,6 +1,12 @@
 {
     "WeekInstance": {
         "next": [
+            "[JumpBack]子任务_退出待机",
+            "[JumpBack]子任务_关闭物品详情",
+            "[JumpBack]子任务_关闭星贸凭证",
+            "[JumpBack]子任务_关闭公告",
+            "[JumpBack]子任务_关闭周年公告",
+            "[JumpBack]子任务_获得物品",
             "首页_出击",
             "[JumpBack]子任务_进入首页"
         ]
@@ -8,7 +14,8 @@
     "ActivityExploration": {
         "recognition": "OCR",
         "expected": [
-            "活动探索"
+            "活动探索",
+            "活动探系"
         ],
         "roi": [
             540,
@@ -16,11 +23,18 @@
             215,
             95
         ],
+        "pre_delay": 1000,
         "action": "Click",
-        "post_delay": 2000,
+        "target": [
+            620,
+            135,
+            40,
+            40
+        ],
+        "post_delay": 2500,
         "next": [
             "ActivityExploration_1",
-            "ActivityExploration"
+            "ActivityExploration_翻页"
         ]
     },
     "ActivityExploration_1": {
@@ -29,10 +43,10 @@
             "碎星虚影"
         ],
         "roi": [
-            450,
-            443,
-            302,
-            98
+            300,
+            200,
+            500,
+            400
         ],
         "action": "Click",
         "post_delay": 3000,
@@ -48,10 +62,10 @@
             "戈里刻虚影"
         ],
         "roi": [
-            100,
-            333,
-            500,
-            154
+            50,
+            250,
+            400,
+            250
         ],
         "action": "Click",
         "post_delay": 2000,
@@ -84,14 +98,35 @@
             "虚影宙斯"
         ],
         "roi": [
-            682,
-            456,
-            180,
-            180
+            650,
+            134,
+            168,
+            496
         ],
         "action": "Click",
+        "target_offset": [
+            -90,
+            -30,
+            0,
+            0
+        ],
         "next": [
             "ActivityExploration_Exist",
+            "ActivityExploration_第五关已选中"
+        ]
+    },
+    "ActivityExploration_第五关已选中": {
+        "recognition": "OCR",
+        "expected": [
+            "^虚影宙斯$"
+        ],
+        "roi": [
+            860,
+            80,
+            380,
+            44
+        ],
+        "next": [
             "ActivityExploration_第五关Start"
         ]
     },
@@ -164,10 +199,10 @@
             "开启"
         ],
         "roi": [
-            722,
-            405,
-            190,
-            94
+            700,
+            380,
+            260,
+            140
         ],
         "action": "Click",
         "post_delay": 2000
@@ -175,10 +210,10 @@
     "ActivityExploration_关闭第二队": {
         "recognition": "ColorMatch",
         "roi": [
-            1153,
-            380,
-            21,
-            14
+            1140,
+            370,
+            70,
+            40
         ],
         "method": 4,
         "lower": [
@@ -208,6 +243,7 @@
         "action": "Click",
         "post_delay": 2000,
         "next": [
+            "[JumpBack]战斗_自动战斗",
             "ActivityExploration_Step_1",
             "ActivityExploration_Start_1"
         ]
@@ -226,6 +262,7 @@
         "action": "Click",
         "post_delay": 2000,
         "next": [
+            "[JumpBack]战斗_自动战斗",
             "ActivityExploration_第五关Step_1",
             "ActivityExploration_第五关Start_1"
         ]
@@ -396,7 +433,7 @@
         "method": 4,
         "lower": [
             80,
-            135,
+            130,
             55
         ],
         "upper": [
@@ -511,29 +548,39 @@
             59
         ],
         "next": [
+            "[JumpBack]跳过boss演出动画",
             "[JumpBack]战斗_自动战斗",
             "[JumpBack]战斗_启用二倍速",
             "ActivityExploration_CombatEnd1",
             "ActivityExploration_Combating1"
-        ]
+        ],
+        "timeout": 180000
     },
     "ActivityExploration_CombatEnd1": {
         "recognition": "OCR",
         "expected": [
-            "等级"
+            "战斗胜利",
+            "战斗失败"
         ],
         "roi": [
-            210,
-            410,
-            97,
-            152
+            15,
+            15,
+            560,
+            150
         ],
         "action": "Click",
         "next": [
             "[JumpBack]子任务_获得物品",
             "ActivityExploration_Step_3",
             "ActivityExploration_CombatEnd1"
-        ]
+        ],
+        "target": [
+            1100,
+            350,
+            100,
+            100
+        ],
+        "post_delay": 1500
     },
     "ActivityExploration_Combating2": {
         "recognition": "TemplateMatch",
@@ -545,29 +592,39 @@
             59
         ],
         "next": [
+            "[JumpBack]跳过boss演出动画",
             "[JumpBack]战斗_自动战斗",
             "[JumpBack]战斗_启用二倍速",
             "ActivityExploration_CombatEnd2",
             "ActivityExploration_Combating2"
-        ]
+        ],
+        "timeout": 180000
     },
     "ActivityExploration_CombatEnd2": {
         "recognition": "OCR",
         "expected": [
-            "等级"
+            "战斗胜利",
+            "战斗失败"
         ],
         "roi": [
-            210,
-            410,
-            97,
-            152
+            15,
+            15,
+            560,
+            150
         ],
         "action": "Click",
         "next": [
             "[JumpBack]子任务_获得物品",
             "ActivityExploration_Step_4",
             "ActivityExploration_CombatEnd2"
-        ]
+        ],
+        "target": [
+            1100,
+            350,
+            100,
+            100
+        ],
+        "post_delay": 1500
     },
     "ActivityExploration_Combating3": {
         "recognition": "TemplateMatch",
@@ -579,30 +636,40 @@
             59
         ],
         "next": [
+            "[JumpBack]跳过boss演出动画",
             "[JumpBack]子任务_获得物品",
             "[JumpBack]战斗_自动战斗",
             "[JumpBack]战斗_启用二倍速",
             "ActivityExploration_CombatEnd3",
             "ActivityExploration_Combating3"
-        ]
+        ],
+        "timeout": 180000
     },
     "ActivityExploration_CombatEnd3": {
         "recognition": "OCR",
         "expected": [
-            "等级"
+            "战斗胜利",
+            "战斗失败"
         ],
         "roi": [
-            210,
-            410,
-            97,
-            152
+            15,
+            15,
+            560,
+            150
         ],
         "action": "Click",
         "next": [
             "[JumpBack]子任务_获得物品",
             "ActivityExploration_第五关",
             "ActivityExploration_CombatEnd3"
-        ]
+        ],
+        "target": [
+            1100,
+            350,
+            100,
+            100
+        ],
+        "post_delay": 1500
     },
     "ActivityExploration_SwipeUp": {
         "action": "Swipe",
@@ -632,6 +699,615 @@
             196,
             40,
             40
+        ],
+        "duration": 450,
+        "post_delay": 750
+    },
+    "ActivityExploration_翻页": {
+        "action": "Swipe",
+        "begin": [
+            1100,
+            400,
+            20,
+            20
+        ],
+        "end": [
+            300,
+            400,
+            20,
+            20
+        ],
+        "duration": 700,
+        "post_delay": 700,
+        "max_hit": 8,
+        "next": [
+            "ActivityExploration_1",
+            "ActivityExploration_翻页"
+        ]
+    },
+    "ActivityExploration_第六关": {
+        "recognition": "OCR",
+        "expected": [
+            "虚影稽查者"
+        ],
+        "roi": [
+            600,
+            500,
+            300,
+            170
+        ],
+        "action": "Click",
+        "next": [
+            "ActivityExploration_Exist",
+            "ActivityExploration_第六关Start"
+        ]
+    },
+    "ActivityExploration_第六关Start": {
+        "recognition": "OCR",
+        "expected": [
+            "开始战斗"
+        ],
+        "roi": [
+            1057,
+            615,
+            200,
+            89
+        ],
+        "action": "Click",
+        "post_delay": 2000,
+        "next": [
+            "[JumpBack]ActivityExploration_Comfirm",
+            "[JumpBack]ActivityExploration_关闭第二队",
+            "ActivityExploration_第六关Start_1",
+            "ActivityExploration_第六关Start",
+            "ActivityExploration_第六关Step_1"
+        ]
+    },
+    "ActivityExploration_第六关Start_1": {
+        "recognition": "OCR",
+        "expected": [
+            "开始行动"
+        ],
+        "roi": [
+            1057,
+            615,
+            200,
+            89
+        ],
+        "action": "Click",
+        "post_delay": 2000,
+        "next": [
+            "ActivityExploration_第六关Step_1",
+            "ActivityExploration_第六关Start_1"
+        ]
+    },
+    "ActivityExploration_第六关Step_1": {
+        "recognition": "OCR",
+        "expected": [
+            "行动"
+        ],
+        "roi": [
+            1052,
+            11,
+            130,
+            64
+        ],
+        "timeout": 40000,
+        "next": [
+            "ActivityExploration_第六关Step_1_Left",
+            "ActivityExploration_第六关Step_1_Right",
+            "ActivityExploration_第六关Step_1"
+        ]
+    },
+    "ActivityExploration_第六关Step_1_Left": {
+        "recognition": "OCR",
+        "expected": [
+            "01"
+        ],
+        "replace": [
+            [
+                "O",
+                "0"
+            ],
+            [
+                "I",
+                "1"
+            ],
+            [
+                "l",
+                "1"
+            ]
+        ],
+        "roi": [
+            250,
+            80,
+            390,
+            520
+        ],
+        "pre_delay": 1500,
+        "action": "Click",
+        "target": [
+            490,
+            420,
+            30,
+            30
+        ],
+        "post_delay": 3000,
+        "next": [
+            "ActivityExploration_Combating1_Left",
+            "ActivityExploration_第六关Attack_1_Left"
+        ]
+    },
+    "ActivityExploration_第六关Step_1_Right": {
+        "recognition": "OCR",
+        "expected": [
+            "01"
+        ],
+        "replace": [
+            [
+                "O",
+                "0"
+            ],
+            [
+                "I",
+                "1"
+            ],
+            [
+                "l",
+                "1"
+            ]
+        ],
+        "roi": [
+            640,
+            80,
+            390,
+            520
+        ],
+        "pre_delay": 1500,
+        "action": "Click",
+        "target": [
+            760,
+            420,
+            30,
+            30
+        ],
+        "post_delay": 3000,
+        "next": [
+            "ActivityExploration_Combating1_Right",
+            "ActivityExploration_第六关Attack_1_Right"
+        ]
+    },
+    "ActivityExploration_第六关Attack_1_Left": {
+        "recognition": "OCR",
+        "expected": [
+            "行动"
+        ],
+        "roi": [
+            1052,
+            11,
+            130,
+            64
+        ],
+        "action": "Click",
+        "target": [
+            498,
+            338,
+            4,
+            4
+        ],
+        "post_delay": 3000,
+        "timeout": 40000,
+        "next": [
+            "ActivityExploration_Combating1_Left",
+            "ActivityExploration_第六关Attack_1_Left"
+        ]
+    },
+    "ActivityExploration_第六关Attack_1_Right": {
+        "recognition": "OCR",
+        "expected": [
+            "行动"
+        ],
+        "roi": [
+            1052,
+            11,
+            130,
+            64
+        ],
+        "action": "Click",
+        "target": [
+            773,
+            338,
+            4,
+            4
+        ],
+        "post_delay": 3000,
+        "timeout": 40000,
+        "next": [
+            "ActivityExploration_Combating1_Right",
+            "ActivityExploration_第六关Attack_1_Right"
+        ]
+    },
+    "ActivityExploration_周本获得物品": {
+        "recognition": "OCR",
+        "expected": [
+            "获得物品"
+        ],
+        "roi": [
+            400,
+            130,
+            480,
+            140
+        ],
+        "action": "Click",
+        "target": [
+            1080,
+            620,
+            80,
+            60
+        ],
+        "post_delay": 1500
+    },
+    "ActivityExploration_第六关Step_2": {
+        "recognition": "OCR",
+        "expected": [
+            "行动"
+        ],
+        "roi": [
+            1052,
+            11,
+            130,
+            64
+        ],
+        "timeout": 40000,
+        "next": [
+            "ActivityExploration_第六关Step_2_Left",
+            "ActivityExploration_第六关Step_2_Right",
+            "ActivityExploration_第六关Step_2"
+        ]
+    },
+    "ActivityExploration_第六关Step_2_Left": {
+        "recognition": "OCR",
+        "expected": [
+            "行动"
+        ],
+        "roi": [
+            1052,
+            11,
+            130,
+            64
+        ],
+        "pre_delay": 1500,
+        "action": "Click",
+        "target": [
+            518,
+            260,
+            4,
+            4
+        ],
+        "post_delay": 3000,
+        "timeout": 40000,
+        "next": [
+            "[JumpBack]ActivityExploration_周本获得物品",
+            "ActivityExploration_Combating2_Left",
+            "ActivityExploration_第六关Step_2_Left"
+        ]
+    },
+    "ActivityExploration_第六关Step_2_Right": {
+        "recognition": "OCR",
+        "expected": [
+            "行动"
+        ],
+        "roi": [
+            1052,
+            11,
+            130,
+            64
+        ],
+        "pre_delay": 1500,
+        "action": "Click",
+        "target": [
+            758,
+            260,
+            4,
+            4
+        ],
+        "post_delay": 3000,
+        "timeout": 40000,
+        "next": [
+            "[JumpBack]ActivityExploration_周本获得物品",
+            "ActivityExploration_Combating2_Right",
+            "ActivityExploration_第六关Step_2_Right"
+        ]
+    },
+    "ActivityExploration_Combating1_Left": {
+        "recognition": "TemplateMatch",
+        "template": "Combat/Combat_Combating.png",
+        "roi": [
+            1169,
+            27,
+            105,
+            59
+        ],
+        "next": [
+            "[JumpBack]跳过boss演出动画",
+            "[JumpBack]战斗_自动战斗",
+            "[JumpBack]战斗_启用二倍速",
+            "ActivityExploration_CombatEnd1_Left",
+            "ActivityExploration_Combating1_Left"
+        ],
+        "timeout": 180000
+    },
+    "ActivityExploration_CombatEnd1_Left": {
+        "recognition": "OCR",
+        "expected": [
+            "战斗胜利",
+            "战斗失败"
+        ],
+        "roi": [
+            15,
+            15,
+            560,
+            150
+        ],
+        "action": "Click",
+        "post_delay": 1500,
+        "next": [
+            "[JumpBack]ActivityExploration_周本获得物品",
+            "ActivityExploration_第六关Step_2_Left",
+            "ActivityExploration_CombatEnd1_Left"
+        ],
+        "target": [
+            1100,
+            350,
+            100,
+            100
+        ]
+    },
+    "ActivityExploration_Combating1_Right": {
+        "recognition": "TemplateMatch",
+        "template": "Combat/Combat_Combating.png",
+        "roi": [
+            1169,
+            27,
+            105,
+            59
+        ],
+        "next": [
+            "[JumpBack]跳过boss演出动画",
+            "[JumpBack]战斗_自动战斗",
+            "[JumpBack]战斗_启用二倍速",
+            "ActivityExploration_CombatEnd1_Right",
+            "ActivityExploration_Combating1_Right"
+        ],
+        "timeout": 180000
+    },
+    "ActivityExploration_CombatEnd1_Right": {
+        "recognition": "OCR",
+        "expected": [
+            "战斗胜利",
+            "战斗失败"
+        ],
+        "roi": [
+            15,
+            15,
+            560,
+            150
+        ],
+        "action": "Click",
+        "post_delay": 1500,
+        "next": [
+            "[JumpBack]ActivityExploration_周本获得物品",
+            "ActivityExploration_第六关Step_2_Right",
+            "ActivityExploration_CombatEnd1_Right"
+        ],
+        "target": [
+            1100,
+            350,
+            100,
+            100
+        ]
+    },
+    "ActivityExploration_Combating2_Left": {
+        "recognition": "TemplateMatch",
+        "template": "Combat/Combat_Combating.png",
+        "roi": [
+            1169,
+            27,
+            105,
+            59
+        ],
+        "next": [
+            "[JumpBack]跳过boss演出动画",
+            "[JumpBack]战斗_自动战斗",
+            "[JumpBack]战斗_启用二倍速",
+            "ActivityExploration_CombatEnd2_Left",
+            "ActivityExploration_Combating2_Left"
+        ],
+        "timeout": 180000
+    },
+    "ActivityExploration_CombatEnd2_Left": {
+        "recognition": "OCR",
+        "expected": [
+            "战斗胜利",
+            "战斗失败"
+        ],
+        "roi": [
+            15,
+            15,
+            560,
+            150
+        ],
+        "action": "Click",
+        "post_delay": 1500,
+        "next": [
+            "[JumpBack]ActivityExploration_周本获得物品",
+            "ActivityExploration_第六关Step_3_Left",
+            "ActivityExploration_CombatEnd2_Left"
+        ],
+        "target": [
+            1100,
+            350,
+            100,
+            100
+        ]
+    },
+    "ActivityExploration_Combating2_Right": {
+        "recognition": "TemplateMatch",
+        "template": "Combat/Combat_Combating.png",
+        "roi": [
+            1169,
+            27,
+            105,
+            59
+        ],
+        "next": [
+            "[JumpBack]跳过boss演出动画",
+            "[JumpBack]战斗_自动战斗",
+            "[JumpBack]战斗_启用二倍速",
+            "ActivityExploration_CombatEnd2_Right",
+            "ActivityExploration_Combating2_Right"
+        ],
+        "timeout": 180000
+    },
+    "ActivityExploration_CombatEnd2_Right": {
+        "recognition": "OCR",
+        "expected": [
+            "战斗胜利",
+            "战斗失败"
+        ],
+        "roi": [
+            15,
+            15,
+            560,
+            150
+        ],
+        "action": "Click",
+        "post_delay": 1500,
+        "next": [
+            "[JumpBack]ActivityExploration_周本获得物品",
+            "ActivityExploration_第六关Step_3_Right",
+            "ActivityExploration_CombatEnd2_Right"
+        ],
+        "target": [
+            1100,
+            350,
+            100,
+            100
+        ]
+    },
+    "ActivityExploration_第六关Step_3": {
+        "recognition": "OCR",
+        "expected": [
+            "行动"
+        ],
+        "roi": [
+            1052,
+            11,
+            130,
+            64
+        ],
+        "next": [
+            "ActivityExploration_第六关Step_3_Left",
+            "ActivityExploration_第六关Step_3_Right",
+            "ActivityExploration_第六关Step_3"
+        ]
+    },
+    "ActivityExploration_第六关Step_3_Left": {
+        "recognition": "OCR",
+        "expected": [
+            "行动"
+        ],
+        "roi": [
+            1052,
+            11,
+            130,
+            64
+        ],
+        "pre_delay": 1500,
+        "action": "Click",
+        "target": [
+            505,
+            205,
+            30,
+            30
+        ],
+        "post_delay": 3000,
+        "next": [
+            "ActivityExploration_第六关Step_4_Left"
+        ]
+    },
+    "ActivityExploration_第六关Step_3_Right": {
+        "recognition": "OCR",
+        "expected": [
+            "行动"
+        ],
+        "roi": [
+            1052,
+            11,
+            130,
+            64
+        ],
+        "pre_delay": 1500,
+        "action": "Click",
+        "target": [
+            745,
+            205,
+            30,
+            30
+        ],
+        "post_delay": 3000,
+        "next": [
+            "ActivityExploration_第六关Step_4_Right"
+        ]
+    },
+    "ActivityExploration_第六关Step_4_Left": {
+        "recognition": "OCR",
+        "expected": [
+            "行动"
+        ],
+        "roi": [
+            1052,
+            11,
+            130,
+            64
+        ],
+        "pre_delay": 1500,
+        "action": "Click",
+        "target": [
+            625,
+            205,
+            30,
+            30
+        ],
+        "post_delay": 3000,
+        "timeout": 40000,
+        "next": [
+            "ActivityExploration_Combating3"
+        ]
+    },
+    "ActivityExploration_第六关Step_4_Right": {
+        "recognition": "OCR",
+        "expected": [
+            "行动"
+        ],
+        "roi": [
+            1052,
+            11,
+            130,
+            64
+        ],
+        "pre_delay": 1500,
+        "action": "Click",
+        "target": [
+            625,
+            205,
+            30,
+            30
+        ],
+        "post_delay": 3000,
+        "timeout": 40000,
+        "next": [
+            "ActivityExploration_Combating3"
         ]
     }
 }

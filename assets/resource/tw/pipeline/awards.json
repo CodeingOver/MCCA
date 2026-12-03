@@ -1,4 +1,7 @@
 {
+    "Mail_Empty": {
+        "expected": "^待領取郵件\\s*[:：]\\s*0\\s*$"
+    },
     "BattlePass_ReceiveMission": {
         "expected": [
             "任務"

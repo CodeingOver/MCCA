@@ -1,15 +1,18 @@
 {
     "进入首页": {
         "next": [
+            "[JumpBack]子任务_退出待机",
+            "[JumpBack]子任务_关闭物品详情",
+            "[JumpBack]子任务_关闭星贸凭证",
+            "[JumpBack]子任务_关闭公告",
+            "[JumpBack]子任务_关闭周年公告",
+            "[JumpBack]子任务_获得物品",
             "首页标志2",
             "首页标志1",
             "[JumpBack]子任务_点击首页按钮",
             "[JumpBack]子任务_点击返回",
-            "[JumpBack]子任务_获得物品",
             "[JumpBack]子任务_点击取消",
             "[JumpBack]子任务_点击确认",
-            "[JumpBack]子任务_关闭公告",
-            "[JumpBack]子任务_关闭周年公告",
             "签到",
             "开始游戏",
             "NERI",
@@ -60,9 +63,13 @@
         ],
         "action": "Click",
         "next": [
-            "首页标志1",
+            "[JumpBack]子任务_退出待机",
+            "[JumpBack]子任务_关闭物品详情",
+            "[JumpBack]子任务_关闭星贸凭证",
             "[JumpBack]子任务_关闭公告",
             "[JumpBack]子任务_关闭周年公告",
+            "[JumpBack]子任务_获得物品",
+            "首页标志1",
             "签到",
             "开始游戏"
         ]
@@ -80,13 +87,16 @@
         ],
         "action": "Click",
         "next": [
+            "[JumpBack]子任务_退出待机",
+            "[JumpBack]子任务_关闭物品详情",
+            "[JumpBack]子任务_关闭星贸凭证",
+            "[JumpBack]子任务_关闭公告",
+            "[JumpBack]子任务_关闭周年公告",
+            "[JumpBack]子任务_获得物品",
             "首页标志1",
             "[JumpBack]子任务_点击首页按钮",
             "[JumpBack]子任务_点击返回",
-            "[JumpBack]子任务_获得物品",
             "[JumpBack]子任务_点击取消",
-            "[JumpBack]子任务_关闭公告",
-            "[JumpBack]子任务_关闭周年公告",
             "签到"
         ]
     },
@@ -103,11 +113,15 @@
         ],
         "post_delay": 1000,
         "next": [
+            "[JumpBack]子任务_退出待机",
+            "[JumpBack]子任务_关闭物品详情",
+            "[JumpBack]子任务_关闭星贸凭证",
+            "[JumpBack]子任务_关闭公告",
+            "[JumpBack]子任务_关闭周年公告",
+            "[JumpBack]子任务_获得物品",
             "[JumpBack]子任务_点击首页按钮",
             "[JumpBack]子任务_点击返回",
-            "[JumpBack]子任务_获得物品",
             "[JumpBack]子任务_点击取消",
-            "[JumpBack]子任务_关闭公告",
             "签到",
             "首页标志2",
             "首页标志1"
@@ -122,16 +136,24 @@
             82,
             317
         ],
-        "action": "Click",
-        "target": [
-            620,
-            350,
-            20,
-            20
-        ]
+        "action": "DoNothing"
     },
     "启动游戏": {
         "action": "StartApp",
-        "package": "com.megagame.crosscore"
+        "package": "com.megagame.crosscore",
+        "post_delay": 1000,
+        "next": [
+            "启动游戏_唤醒画面"
+        ]
+    },
+    "启动游戏_唤醒画面": {
+        "action": "Click",
+        "target": [
+            640,
+            80,
+            1,
+            1
+        ],
+        "post_delay": 500
     }
 }

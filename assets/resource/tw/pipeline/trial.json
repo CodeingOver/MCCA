@@ -21,36 +21,11 @@
             "等級"
         ]
     },
-    "历战试炼-下一难度": {
-        "recognition": "TemplateMatch",
-        "template": "历战试炼-锁定.png"
-    },
     "历战演练-任务奖励领取": {
         "expected": "任務目標"
     },
     "历战演练-一键领取": {
         "expected": "一鍵領取"
-    },
-    "历战演练-无奖励可领": {
-        "recognition": "ColorMatch",
-        "roi": [
-            1005,
-            75,
-            190,
-            79
-        ],
-        "method": 4,
-        "lower": [
-            70,
-            50,
-            20
-        ],
-        "upper": [
-            135,
-            105,
-            55
-        ],
-        "count": 500
     },
     "历战试炼-boss挑战难度": {
         "expected": "挑戰"

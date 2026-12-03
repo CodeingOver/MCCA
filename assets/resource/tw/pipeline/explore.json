@@ -46,7 +46,19 @@
     },
     "DailyExplore_MopUpDoubleMarkup": {
         "expected": [
-            "開啟"
+            "開啟",
+            "使用",
+            "確認",
+            "確定"
+        ]
+    },
+    "DailyExplore_MopUpDoubleMarkup_Popup": {
+        "expected": [
+            "多倍",
+            "多倍掉落",
+            "多倍獎勵",
+            "限時雙倍",
+            "^.*(多倍|雙倍|加成|開啟).*$"
         ]
     },
     "DailyExplore_ChEm": {

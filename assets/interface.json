@@ -7,9 +7,10 @@
     "license": "LICENSE",
     "description": "$app_desc",
     "languages": {
-        "zh_cn": "locales/zh_cn.json",
+        "vi_vn": "locales/vi_vn.json",
+        "en_us": "locales/en_us.json",
         "zh_tw": "locales/zh_tw.json",
-        "en_us": "locales/en_us.json"
+        "zh_cn": "locales/zh_cn.json"
     },
     "controller": [
         {
@@ -79,9 +80,12 @@
             ],
             "pipeline_override": {
                 "首页_出击": {
+                    "post_delay": 3000,
+                    "timeout": 20000,
                     "next": "模拟军演_入口"
                 }
-            }
+            },
+            "description": "$desc_task_drill"
         },
         {
             "name": "基建",
@@ -112,15 +116,56 @@
             ],
             "pipeline_override": {
                 "首页_出击": {
+                    "post_delay": 3000,
+                    "timeout": 20000,
                     "next": "ActivityExploration"
                 }
-            }
+            },
+            "description": "$desc_task_weekly"
         },
         {
             "name": "领取奖励(邮箱+每日+通行证)",
             "label": "$task_awards",
             "entry": "Awards",
             "default_check": true
+        },
+        {
+            "name": "每周商店购买",
+            "label": "$task_weekly_shop",
+            "entry": "周购_入口",
+            "default_check": false,
+            "description": "$desc_task_weekly_shop"
+        },
+        {
+            "name": "创生微粒刷取",
+            "label": "$task_creation_particle",
+            "entry": "创生微粒刷取",
+            "default_check": false,
+            "description": "$desc_task_creation_particle",
+            "pipeline_override": {
+                "扫荡结束": {
+                    "next": [
+                        "创生微粒_完成后返回主界面"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "推主线",
+            "label": "$task_push_main",
+            "entry": "主线_入口",
+            "default_check": false,
+            "description": "$desc_task_push_main"
+        },
+        {
+            "name": "刷主线",
+            "label": "$task_farm_main",
+            "entry": "刷主线_入口",
+            "default_check": false,
+            "description": "$desc_task_farm_main",
+            "option": [
+                "刷主线关卡选择"
+            ]
         },
         {
             "name": "关闭游戏",
@@ -219,7 +264,7 @@
                             "next": "DailyExplore_ReAc_Token"
                         },
                         "DailyExplore_LevelSelect": {
-                            "expected": "第4[层層]"
+                            "expected": "第5[层層]"
                         }
                     }
                 },
@@ -517,7 +562,7 @@
                     }
                 },
                 {
-                    "name": "荒墟拾遗（1-4层）",
+                    "name": "荒墟拾遗（1-5层）",
                     "label": "$case_stage_token",
                     "pipeline_override": {
                         "出击-选择": {
@@ -539,7 +584,7 @@
                             ]
                         },
                         "每日探索-第n层": {
-                            "expected": "第4[层層]"
+                            "expected": "第5[层層]"
                         }
                     }
                 },
@@ -704,8 +749,7 @@
                         "自选-次数1": {
                             "enabled": true,
                             "next": [
-                                "开启加成",
-                                "扫荡成功"
+                                "开始战斗"
                             ]
                         }
                     }
@@ -1129,7 +1173,12 @@
                             "enabled": false
                         },
                         "使用燃料界面": {
-                            "enabled": true
+                            "enabled": false
+                        },
+                        "扫荡结束": {
+                            "next": [
+                                "扫荡"
+                            ]
                         }
                     }
                 },
@@ -1145,6 +1194,11 @@
                         },
                         "使用燃料界面": {
                             "enabled": true
+                        },
+                        "扫荡结束": {
+                            "next": [
+                                "进入首页"
+                            ]
                         }
                     }
                 }
@@ -1294,6 +1348,60 @@
                             ]
                         }
                     }
+                },
+                {
+                    "name": "第六关150微晶",
+                    "label": "$case_weekly_6",
+                    "pipeline_override": {
+                        "ActivityExploration_2": {
+                            "next": [
+                                "ActivityExploration_第六关",
+                                "[JumpBack]ActivityExploration_SwipeDown",
+                                "ActivityExploration_2"
+                            ]
+                        },
+                        "ActivityExploration_CombatEnd1": {
+                            "next": [
+                                "[JumpBack]子任务_获得物品",
+                                "ActivityExploration_第六关Step_2",
+                                "ActivityExploration_CombatEnd1"
+                            ]
+                        },
+                        "ActivityExploration_Combating1": {
+                            "next": [
+                                "[JumpBack]跳过boss演出动画",
+                                "[JumpBack]战斗_自动战斗",
+                                "[JumpBack]战斗_启用二倍速",
+                                "ActivityExploration_CombatEnd1",
+                                "ActivityExploration_第六关Step_2",
+                                "ActivityExploration_Combating1"
+                            ]
+                        },
+                        "ActivityExploration_CombatEnd2": {
+                            "next": [
+                                "[JumpBack]子任务_获得物品",
+                                "ActivityExploration_第六关Step_3",
+                                "ActivityExploration_CombatEnd2"
+                            ]
+                        },
+                        "ActivityExploration_Combating2": {
+                            "next": [
+                                "[JumpBack]跳过boss演出动画",
+                                "[JumpBack]战斗_自动战斗",
+                                "[JumpBack]战斗_启用二倍速",
+                                "ActivityExploration_CombatEnd2",
+                                "ActivityExploration_第六关Step_3",
+                                "ActivityExploration_Combating2"
+                            ]
+                        },
+                        "ActivityExploration_CombatEnd3": {
+                            "next": [
+                                "[JumpBack]子任务_获得物品",
+                                "ActivityExploration_第六关",
+                                "ActivityExploration_CombatEnd3"
+                            ]
+                        }
+                    }
                 }
             ]
         },
@@ -1331,6 +1439,28 @@
                     "pipeline_override": {
                         "模拟军演_刷新对手": {
                             "expected": "^([3-9]\\d{4})$"
+                        }
+                    }
+                }
+            ]
+        },
+        "刷主线关卡选择": {
+            "type": "select",
+            "label": "$opt_farm_main_stage",
+            "default_case": "7-8 传说之外（普通）",
+            "cases": [
+                {
+                    "name": "7-8 传说之外（普通）",
+                    "label": "$case_farm_main_7_8",
+                    "pipeline_override": {
+                        "刷主线_第七章": {
+                            "template": "MainStory/Chapter07.png"
+                        },
+                        "刷主线_米德加尔特": {
+                            "expected": "米德加尔特|米德加爾特"
+                        },
+                        "刷主线_关卡78": {
+                            "expected": "^[关關]卡\\s*7\\s*[-－—]\\s*8$|^[传傳][说說]之外$"
                         }
                     }
                 }

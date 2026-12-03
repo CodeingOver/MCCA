@@ -1,6 +1,6 @@
 {
     "app_name": "MCCA CrossCore Assistant",
-    "app_desc": "MaaFramework-based automation assistant for CrossCore (CN / Bilibili / Taiwan).",
+    "app_desc": "MaaFramework-based automation assistant for CrossCore (Taiwan / CN Official / Bilibili).",
     "controller_adb": "ADB / Android Native",
     "resource_tw": "Taiwan (Traditional Chinese)",
     "resource_cn": "CN Official (Simplified Chinese)",
@@ -39,7 +39,7 @@
     "case_stage_skill": "Skill Training (F1-4)",
     "case_stage_coin": "Star Coin Mining (F1-6)",
     "case_stage_exp": "Tech Analysis (F1-6)",
-    "case_stage_token": "Ruins Scavenging (F1-4)",
+    "case_stage_token": "Ruins Scavenging (F1-5)",
     "case_stage_up1": "Natural Ascension (F1-2)",
     "case_stage_up2": "Artificial Ascension (F1-2)",
     "case_stage_up3": "Life Ascension (F1-2)",
@@ -77,5 +77,18 @@
     "opt_weekly_stage": "Weekly Stage",
     "case_weekly_1": "Stage 1 (45 Microcrystal)",
     "case_weekly_5": "Stage 5 (120 Microcrystal)",
-    "opt_drill_power_threshold": "Opponent Power Refresh Threshold"
+    "opt_drill_power_threshold": "Opponent Power Refresh Threshold",
+    "desc_task_drill": "Checks 1st opponent power against threshold, auto-enables Auto + 3x speed, stops safely when free attempts run out.",
+    "desc_task_weekly": "Supports Stage 1 (45), Stage 5 (120), and Stage 6 (150 Microcrystal, mirrored spawns). Pre-configure 1 squad.",
+    "task_weekly_shop": "Weekly Shop Purchase",
+    "desc_task_weekly_shop": "Buys selected weekly items in Gray Domain, Rare Stardust, and Drill Shop using max affordable quantity; skips sold-out items.",
+    "task_creation_particle": "Creation Particle Farm",
+    "desc_task_creation_particle": "Sweeps Hyper-Dimensional Ascension Stage 01 using the 3 weekly free tickets for Creation Particles.",
+    "task_push_main": "Push Main Story",
+    "desc_task_push_main": "Open current Normal/Hard story page with squad & Auto enabled first. Selects NEW stages, skips cutscenes, battles until stamina runs out.",
+    "task_farm_main": "Farm Main Story (7-8)",
+    "desc_task_farm_main": "Navigates to Chapter 7 Normal 7-8 (Beyond Legend) and sweeps 1-10 runs per batch using natural stamina only. Do not enable with Push Main Story.",
+    "case_weekly_6": "Stage 6 (150 Microcrystal)",
+    "opt_farm_main_stage": "Main Story Farm Stage",
+    "case_farm_main_7_8": "7-8 Beyond Legend (Normal)"
 }

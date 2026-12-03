@@ -59,7 +59,20 @@ jobs:
           else
             VERSION="v0.0.0-ci.${GITHUB_RUN_NUMBER}-$(git -C mcca rev-parse --short HEAD)"
           fi
+          VERSION_CODE=$(python3 - "${VERSION}" "${GITHUB_RUN_NUMBER}" <<'PY'
+import re, sys
+ver, run_num = sys.argv[1], int(sys.argv[2])
+m = re.match(r"^v?(\d+)\.(\d+)\.(\d+)(.*)$", ver)
+if m and not ver.startswith("v0.0.0-ci."):
+    major, minor, patch, suffix = int(m.group(1)), int(m.group(2)), int(m.group(3)), m.group(4)
+    pre_offset = 1 if suffix else 50
+    print(major * 1000000 + minor * 10000 + patch * 100 + pre_offset)
+else:
+    print(max(100, run_num))
+PY
+)
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "version_code=${VERSION_CODE}" >> "$GITHUB_OUTPUT"
 
           (cd mcca && python3 ./tools/install.py --resource-only "${VERSION}")
 
@@ -76,6 +89,12 @@ jobs:
           repository: ${{ env.MAAFWAPP_REPO }}
           ref: ${{ env.MAAFWAPP_REF }}
           path: maafwapp
+
+      - name: Apply MCCA Vietnamese UI & GitHub OTA patches
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 mcca/android/patch_android_app.py maafwapp
 
       - name: Download MaaFramework Android native libraries
         shell: bash
@@ -153,6 +172,7 @@ jobs:
           PI_PROFILE: ${{ steps.payload.outputs.profile_path }}
           MCCA_ANDROID_ASSETS: ${{ steps.payload.outputs.assets_dir }}
           BUILD_VERSION_NAME: ${{ steps.payload.outputs.version }}
+          BUILD_VERSION_CODE: ${{ steps.payload.outputs.version_code }}
           KEYSTORE_PATH: ${{ steps.signing.outputs.keystore_path }}
           KEYSTORE_PASSWORD: ${{ steps.signing.outputs.keystore_password }}
           KEY_ALIAS: ${{ steps.signing.outputs.key_alias }}
@@ -241,10 +261,11 @@ jobs:
           make_latest: ${{ steps.release_meta.outputs.prerelease == 'false' && 'true' || 'false' }}
           files: release-assets/*
           body: |
-            ### Android APK (Shizuku / Root — hỗ trợ 台服 繁體中文 / 官服 / B 服)
+            ### Android APK (Shizuku / Root — Tiếng Việt + 台服 繁體中文 / 官服 / B 服)
 
             - **Điện thoại Android thật:** tải và cài file `MCCA-android-arm64-v8a-*.apk`
             - **Giả lập Android x86 trên PC:** tải và cài file `MCCA-android-x86_64-*.apk`
             - *(File `.sha256` chỉ dùng để kiểm tra toàn vẹn checksum, không cần cài trên điện thoại.)*
 
-            **Lưu ý:** Khởi động **Shizuku** trước rồi cấp quyền cho MCCA. Với điện thoại màn hình dài (20:9), nên dùng chế độ nền **Virtual Display 720P (`1280×720`)**.
+            **Cập nhật trực tiếp trong app:** Từ bản `v1.1.0`, ứng dụng hỗ trợ kiểm tra và tải bản cập nhật tự động qua **GitHub Releases** ngay trong mục *Cài đặt → Cập nhật*.  
+            **Lưu ý:** Khởi động **Shizuku** trước rồi cấp quyền cho MCCA. Với điện thoại màn hình dài (20:9), nên dùng chế độ nền **Màn hình ảo 720P (`1280×720`)**.

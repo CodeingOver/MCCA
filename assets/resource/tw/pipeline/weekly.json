@@ -24,12 +24,27 @@
             "虛影宙斯"
         ]
     },
+    "ActivityExploration_第五关已选中": {
+        "expected": [
+            "^虛影宙斯$"
+        ]
+    },
+    "ActivityExploration_第六关": {
+        "expected": [
+            "虛影稽查者"
+        ]
+    },
     "ActivityExploration_Start": {
         "expected": [
             "開始戰鬥"
         ]
     },
     "ActivityExploration_第五关Start": {
+        "expected": [
+            "開始戰鬥"
+        ]
+    },
+    "ActivityExploration_第六关Start": {
         "expected": [
             "開始戰鬥"
         ]
@@ -45,6 +60,11 @@
         ]
     },
     "ActivityExploration_第五关Start_1": {
+        "expected": [
+            "開始行動"
+        ]
+    },
+    "ActivityExploration_第六关Start_1": {
         "expected": [
             "開始行動"
         ]
@@ -84,19 +104,106 @@
             "行動"
         ]
     },
+    "ActivityExploration_第六关Step_1": {
+        "expected": [
+            "行動"
+        ]
+    },
+    "ActivityExploration_第六关Step_2": {
+        "expected": [
+            "行動"
+        ]
+    },
+    "ActivityExploration_第六关Step_2_Left": {
+        "expected": [
+            "行動"
+        ]
+    },
+    "ActivityExploration_第六关Step_2_Right": {
+        "expected": [
+            "行動"
+        ]
+    },
+    "ActivityExploration_第六关Step_3": {
+        "expected": [
+            "行動"
+        ]
+    },
+    "ActivityExploration_第六关Step_3_Left": {
+        "expected": [
+            "行動"
+        ]
+    },
+    "ActivityExploration_第六关Step_3_Right": {
+        "expected": [
+            "行動"
+        ]
+    },
+    "ActivityExploration_第六关Step_4_Left": {
+        "expected": [
+            "行動"
+        ]
+    },
+    "ActivityExploration_第六关Step_4_Right": {
+        "expected": [
+            "行動"
+        ]
+    },
+    "ActivityExploration_第六关Attack_1_Left": {
+        "expected": [
+            "行動"
+        ]
+    },
+    "ActivityExploration_第六关Attack_1_Right": {
+        "expected": [
+            "行動"
+        ]
+    },
+    "ActivityExploration_周本获得物品": {
+        "expected": [
+            "獲得物品"
+        ]
+    },
     "ActivityExploration_CombatEnd1": {
         "expected": [
-            "等級"
+            "戰鬥勝利",
+            "戰鬥失敗"
         ]
     },
     "ActivityExploration_CombatEnd2": {
         "expected": [
-            "等級"
+            "戰鬥勝利",
+            "戰鬥失敗"
         ]
     },
     "ActivityExploration_CombatEnd3": {
         "expected": [
-            "等級"
+            "戰鬥勝利",
+            "戰鬥失敗"
+        ]
+    },
+    "ActivityExploration_CombatEnd1_Left": {
+        "expected": [
+            "戰鬥勝利",
+            "戰鬥失敗"
+        ]
+    },
+    "ActivityExploration_CombatEnd1_Right": {
+        "expected": [
+            "戰鬥勝利",
+            "戰鬥失敗"
+        ]
+    },
+    "ActivityExploration_CombatEnd2_Left": {
+        "expected": [
+            "戰鬥勝利",
+            "戰鬥失敗"
+        ]
+    },
+    "ActivityExploration_CombatEnd2_Right": {
+        "expected": [
+            "戰鬥勝利",
+            "戰鬥失敗"
         ]
     }
 }

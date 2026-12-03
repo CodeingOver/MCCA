@@ -1,6 +1,6 @@
 {
     "app_name": "MCCA 交錯戰線小助手",
-    "app_desc": "基於 MaaFramework 的《交錯戰線》自動化助手，支援台服（繁體中文）、官服與 B 服。",
+    "app_desc": "基於 MaaFramework 的《交錯戰線》自動化助手（支援台服繁體中文 / 官服 / B 服）。",
     "controller_adb": "ADB / Android 原生控制",
     "resource_tw": "台服 (繁體中文)",
     "resource_cn": "官服 (簡體中文)",
@@ -39,7 +39,7 @@
     "case_stage_skill": "技能磨礪 (1-4層)",
     "case_stage_coin": "星幣開採 (1-6層)",
     "case_stage_exp": "技術解析 (1-6層)",
-    "case_stage_token": "荒墟拾遺 (1-4層)",
+    "case_stage_token": "荒墟拾遺（1-5層）",
     "case_stage_up1": "自然躍升 (1-2層)",
     "case_stage_up2": "人造躍升 (1-2層)",
     "case_stage_up3": "生命躍升 (1-2層)",
@@ -77,5 +77,18 @@
     "opt_weekly_stage": "週本關卡選擇",
     "case_weekly_1": "第一關 (45 微晶)",
     "case_weekly_5": "第五關 (120 微晶)",
-    "opt_drill_power_threshold": "刷新戰力閾值"
+    "opt_drill_power_threshold": "刷新戰力閾值",
+    "desc_task_drill": "依戰力閾值刷新或挑戰第一位對手，自動開啟自動戰鬥與三倍速，次數耗盡後安全返回首頁。",
+    "desc_task_weekly": "支援第一關（45微晶）、第五關（120微晶）與第六關（150微晶，自動辨識左右鏡像出生點），需提前配好一隊。",
+    "task_weekly_shop": "每週商店購買",
+    "desc_task_weekly_shop": "依清單自動購買異星灰域、罕見星塵區與演習商店指定商品，依餘額購買最大數量，售罄自動跳過。",
+    "task_creation_particle": "創生微粒刷取",
+    "desc_task_creation_particle": "每週自動使用 3 張超維躍升門票掃蕩關卡 01 獲取創生微粒，票數歸零後自動結束。",
+    "task_push_main": "推進主線",
+    "desc_task_push_main": "請先手動開啟普通或困難主線當前進度頁並開啟自動戰鬥。自動選擇新關卡、跳過劇情並續戰至體力耗盡或無新關卡。",
+    "task_farm_main": "刷取主線（7-8）",
+    "desc_task_farm_main": "自動前往第7章普通 7-8「傳說之外」，依現有自然燃料每批掃蕩 1–10 次直到體力不足（不使用燃料道具）。請勿與推進主線同時勾選。",
+    "case_weekly_6": "第六關 150 微晶（虛影稽查者）",
+    "opt_farm_main_stage": "刷主線關卡選擇",
+    "case_farm_main_7_8": "7-8 傳說之外（普通）"
 }

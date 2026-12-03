@@ -59,84 +59,6 @@
             "研發中心"
         ]
     },
-    "Infr_DealSelf1": {
-        "recognition": "OCR",
-        "expected": [
-            "構建訂單"
-        ],
-        "roi": [
-            272,
-            89,
-            909,
-            603
-        ],
-        "target_offset": [
-            0,
-            170,
-            0,
-            0
-        ]
-    },
-    "Infr_DealSelf2": {
-        "recognition": "OCR",
-        "expected": [
-            "星幣訂單"
-        ],
-        "roi": [
-            272,
-            89,
-            909,
-            603
-        ],
-        "target_offset": [
-            0,
-            170,
-            0,
-            0
-        ]
-    },
-    "Infr_DealSelf3": {
-        "recognition": "OCR",
-        "expected": [
-            "技術點訂單"
-        ],
-        "roi": [
-            272,
-            89,
-            909,
-            603
-        ],
-        "target_offset": [
-            0,
-            170,
-            0,
-            0
-        ]
-    },
-    "Infr_1号物品售罄": {
-        "roi_offset": [
-            -20,
-            -40,
-            80,
-            210
-        ]
-    },
-    "Infr_2号物品售罄": {
-        "roi_offset": [
-            -20,
-            -40,
-            80,
-            210
-        ]
-    },
-    "Infr_3号物品售罄": {
-        "roi_offset": [
-            -20,
-            -40,
-            80,
-            210
-        ]
-    },
     "Infr_DealSelf_Yes": {
         "expected": [
             "是否確認提交訂單"
@@ -146,30 +68,6 @@
         "expected": [
             "訂單兌換",
             "是否進行合成"
-        ]
-    },
-    "Infr_DealNextFriends": {
-        "recognition": "OCR",
-        "expected": [
-            "好友交付記錄"
-        ],
-        "roi": [
-            75,
-            474,
-            106,
-            76
-        ]
-    },
-    "Infr_DealNextFriends_End": {
-        "recognition": "OCR",
-        "expected": [
-            "好友交付記錄"
-        ],
-        "roi": [
-            75,
-            474,
-            106,
-            76
         ]
     },
     "Infr_制作素材": {
@@ -185,19 +83,6 @@
     "Infr_制作素材_材料充足_确定": {
         "expected": [
             "合成份數"
-        ]
-    },
-    "Infr_制作素材_合成_返回": {
-        "recognition": "OCR",
-        "expected": [
-            "合成選單",
-            "合成菜單"
-        ],
-        "roi": [
-            274,
-            97,
-            88,
-            27
         ]
     },
     "Infr_换取页面": {
