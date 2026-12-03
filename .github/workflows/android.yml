@@ -59,18 +59,7 @@ jobs:
           else
             VERSION="v0.0.0-ci.${GITHUB_RUN_NUMBER}-$(git -C mcca rev-parse --short HEAD)"
           fi
-          VERSION_CODE=$(python3 - "${VERSION}" "${GITHUB_RUN_NUMBER}" <<'PY'
-import re, sys
-ver, run_num = sys.argv[1], int(sys.argv[2])
-m = re.match(r"^v?(\d+)\.(\d+)\.(\d+)(.*)$", ver)
-if m and not ver.startswith("v0.0.0-ci."):
-    major, minor, patch, suffix = int(m.group(1)), int(m.group(2)), int(m.group(3)), m.group(4)
-    pre_offset = 1 if suffix else 50
-    print(major * 1000000 + minor * 10000 + patch * 100 + pre_offset)
-else:
-    print(max(100, run_num))
-PY
-)
+          VERSION_CODE=$(python3 -c 'import re,sys; v,r=sys.argv[1],int(sys.argv[2]); m=re.match(r"^v?(\d+)\.(\d+)\.(\d+)(.*)$",v); print(int(m.group(1))*1000000+int(m.group(2))*10000+int(m.group(3))*100+(1 if m.group(4) else 50) if m and not v.startswith("v0.0.0-ci.") else max(100,r))' "${VERSION}" "${GITHUB_RUN_NUMBER}")
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "version_code=${VERSION_CODE}" >> "$GITHUB_OUTPUT"
 
